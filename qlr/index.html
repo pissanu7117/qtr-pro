@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="th"><head><script>const proStorage={getItem:k=>window.localStorage.getItem("qtr-pro-v12/QLR/"+k),setItem:(k,v)=>window.localStorage.setItem("qtr-pro-v12/QLR/"+k,v),removeItem:k=>window.localStorage.removeItem("qtr-pro-v12/QLR/"+k)};</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071b48"><title>TLR V1.24 | รายงานการขนส่งสินค้า</title><link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png"><link rel="icon" type="image/png" href="./icon-192.png">
+<style>
+.tollWrap{border:1px solid #c8d9ec;border-radius:13px;padding:13px;background:#f7fbff;margin-top:12px}
+.tollToggle,.tollAdd{width:100%;margin:11px 0 5px;padding:11px;border:1px solid #8db9de;border-radius:11px;font:700 14px inherit;min-height:44px;color:#1e5684;background:#e8f3fc}
+#tollDetailPanel{padding:12px 0 4px}#tollDetailPanel[hidden]{display:none!important}
+.tollItem{display:grid;grid-template-columns:minmax(0,1fr) 105px 44px;gap:8px;align-items:center;margin-bottom:8px}
+.tollItem input{width:100%;min-width:0}.tollItem button{min-height:44px;border:1px solid #efd0d0;background:#fff3f3;color:#ad2525;border-radius:9px;font-size:20px}
+.tollSum{padding:9px 10px;background:#e7f5e9;color:#15643d;border-radius:9px;font-weight:700;margin:9px 0}
+@media(max-width:370px){.tollItem{grid-template-columns:minmax(0,1fr) 90px 42px;gap:5px}}
+
+:root{font-family:system-ui,-apple-system,"Noto Sans Thai",sans-serif;color:#182a41;background:#eff3f9}*{box-sizing:border-box}body{margin:0}header{background:#112c50;color:#fff;padding:22px 18px}header .inner{max-width:1200px;margin:auto;display:flex;gap:12px;align-items:center}header img{width:62px;height:62px;border-radius:14px}h1{font-size:22px;margin:0}header p{margin:4px 0 0;font-size:13px;color:#d4e2f3}main{max-width:1200px;margin:16px auto;padding:0 12px}.panel{background:#fff;padding:17px;border-radius:15px;box-shadow:0 2px 12px #1b3b6111;margin-bottom:15px}h2{font-size:18px;margin:0 0 12px}h3{font-size:15px;margin:0 0 10px}.hint,.muted{color:#596b80;font-size:13px;line-height:1.55}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:650}input,select{width:100%;padding:11px;font:inherit;border:1px solid #becbdc;border-radius:9px;background:#fff;color:#17283e;min-width:0}input:focus,select:focus{outline:2px solid #82ade5;outline-offset:0}.group{border:1px solid #cad9ed;background:#f6f9fe;border-radius:12px;padding:12px;margin:12px 0}.groupgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.groupgrid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.group output{display:block;margin-top:10px;font-weight:750;color:#204d7a}.readonly{background:#e6effc;font-weight:750}.buttons{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}button{padding:11px 14px;border:0;background:#166fc9;color:#fff;border-radius:9px;font:inherit;font-weight:700;cursor:pointer}button.secondary{background:#e6eefb;color:#17456d}button.danger{background:#fce8e6;color:#a21b18}button:disabled{opacity:.5;cursor:default}.status{font-size:13px;min-height:21px;margin-top:10px;color:#1b6a40}.status.error{color:#a32020}.scroll{overflow-x:auto;border-radius:10px;border:1px solid #d4deeb}table{border-collapse:collapse;min-width:1200px;width:100%;white-space:nowrap;font-size:13px}th,td{border:1px solid #dae2ed;padding:9px;text-align:center}thead th{background:#193e6d;color:white}thead tr:nth-child(2) th{background:#d6e7fd;color:#133861}tbody tr:nth-child(even){background:#f7f9fc}td.note{text-align:left}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}.stat{background:#f1f6ff;padding:13px;border-radius:10px}.stat small{display:block;color:#526880}.stat strong{display:block;font-size:19px;margin-top:7px}.moneyplus{color:#0b7549}.moneyminus{color:#b33f23}.monthlytbl{min-width:0;white-space:normal}.monthlytbl td{text-align:right}.monthlytbl td:first-child{text-align:left}.monthlytbl tr.final td{font-weight:800;background:#e7f1fd;font-size:16px}.monthlytbl tr.subtotal td{font-weight:700}.flex{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.flex label{min-width:190px}.tag{font-size:12px;border-radius:8px;background:#e8f2ff;color:#17497e;padding:5px 8px}.empty{padding:18px;text-align:center;color:#718095}.sectiongap{margin-top:16px}.compactbtn{padding:7px 10px;font-size:12px;margin:2px}.editing{background:#fff1db;border:1px solid #e6a640;padding:10px 12px;border-radius:9px;margin:10px 0;font-weight:700;color:#83500b}.rowediting{outline:2px solid #e6a640;outline-offset:-2px}.editbtn{background:#e6eefb;color:#17456d}.small{font-size:12px}.warning{background:#fff5e9;border-left:4px solid #e99b38;padding:10px 12px;border-radius:8px}.preview{margin-top:11px;padding:12px;background:#eaf2fe;border-radius:10px;font-size:14px}.preview b{font-size:17px}@media(max-width:620px){.groupgrid,.groupgrid.two{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.stat strong{font-size:16px}header img{width:52px;height:52px}h1{font-size:19px}}@media(max-width:380px){.groupgrid,.groupgrid.two{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
+
+.triptable tfoot th,.triptable tfoot td{padding:12px 14px;background:#edf4ff;border-top:1px solid #cbd9ef;white-space:nowrap}
+.triptable tfoot th{text-align:left;color:#15345b;font-weight:700}
+.triptable tfoot td{text-align:right;color:#122d4f;font-weight:800;font-variant-numeric:tabular-nums}
+.triptable tfoot .total-heading th{background:#193f70;color:white;text-align:left;font-size:14px}
+.triptable thead th{white-space:nowrap}.total-balance th,.total-balance td{background:#e7f1fd;color:#113f6b;font-weight:800;font-size:15px}
+
+/* Printable A4 landscape report. The app remains unchanged on screen. */
+#printReport{display:none}
+@page{size:A4 landscape;margin:9mm 8mm}
+@media print{
+ html,body{margin:0!important;padding:0!important;background:#fff!important;color:#161c27!important;font-family:Arial,"Noto Sans Thai",sans-serif!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body>header,body>main{display:none!important}
+ #printReport{display:block!important;width:100%;margin:0;padding:0}
+ .print-brand{display:flex;gap:10px;align-items:center;border-bottom:2px solid #16365a;padding-bottom:6px;margin-bottom:4px}
+ .print-brand>strong{background:#183c69;color:white;font-size:18pt;border-radius:6px;padding:6px 9px}
+ .print-brand h1{font-size:14pt;line-height:1.3;color:#172d49;margin:0}
+ .print-brand p{font-size:9pt;margin:2px 0 0}
+ .print-note{font-size:7pt;color:#555;margin:3px 0 8px}
+ #printTrips{width:100%;min-width:0;table-layout:fixed;border-collapse:collapse;white-space:normal;font-size:6.8pt}
+ #printTrips thead{display:table-header-group}
+ #printTrips th,#printTrips td{border:0.35pt solid #8794a5;padding:3px 3px;overflow-wrap:anywhere;vertical-align:top;text-align:left;line-height:1.3}
+ #printTrips th{font-weight:700;background:#e5ecf5!important;color:#122b4b}
+ #printTrips td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+ #printTrips tr{break-inside:avoid;page-break-inside:avoid}
+ #printTrips th:nth-child(1){width:3%} #printTrips th:nth-child(2){width:6%}
+ #printTrips th:nth-child(3){width:7%} #printTrips th:nth-child(4){width:9%}
+ #printTrips th:nth-child(5),#printTrips th:nth-child(6){width:9%}
+ #printTrips th:nth-child(7),#printTrips th:nth-child(8){width:5%}
+ #printTrips th:nth-child(9),#printTrips th:nth-child(10){width:7%}
+ #printTrips th:nth-child(11){width:7%} #printTrips th:nth-child(12),#printTrips th:nth-child(13){width:6%}
+ #printTrips th:nth-child(14){width:7%} #printTrips th:nth-child(15){width:7%}
+ .print-summary{margin-top:12px;break-inside:avoid;page-break-inside:avoid}
+ .print-summary h2{font-size:10pt;margin:0 0 7px;color:#193b62}
+ .print-sumgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+ .print-sumitem{border:0.5pt solid #bfccdb;padding:6px 7px;min-height:34px}
+ .print-sumitem span{display:block;font-size:7pt;color:#4d5968}
+ .print-sumitem strong{display:block;font-size:9pt;margin-top:3px;font-variant-numeric:tabular-nums}
+ .print-sumitem.final{background:#e5effa!important;border-color:#6d91b5}
+ .print-disclaimer{font-size:6.7pt;color:#555;margin-top:8px}
+}
+
+/* รายชื่อเดิมสำหรับ 3 ช่อง พร้อมรองรับการสัมผัสบน iPhone */
+.suggest-wrap{position:relative;display:block;width:100%;font-weight:400}
+.suggest-list{position:absolute;z-index:50;top:calc(100% + 4px);left:0;right:0;max-height:230px;overflow-y:auto;overscroll-behavior:contain;background:white;border:1px solid #a9bed7;border-radius:10px;box-shadow:0 7px 18px #102c5130}
+.suggest-list[hidden]{display:none!important}
+.suggest-option{display:block;width:100%;padding:12px;text-align:left;background:white;color:#142e4d;border:0;border-bottom:1px solid #e3eaf2;border-radius:0;font-size:15px;font-weight:500;white-space:normal;overflow-wrap:anywhere}
+ .suggest-row{display:flex;align-items:stretch;border-bottom:1px solid #e3eaf2}
+.suggest-row:last-child{border-bottom:0}
+.suggest-row .suggest-option{flex:1;min-width:0;border-bottom:0}
+.suggest-option:active,.suggest-option:focus{background:#eaf3ff}
+.suggest-delete{flex:0 0 48px;background:#fff;color:#a21b18;font-size:22px;border:0;border-left:1px solid #edf0f5;border-radius:0;padding:8px 10px;touch-action:manipulation}
+.suggest-delete:focus,.suggest-delete:active{background:#fce8e6}
+
+/* v9.8: keep date and vehicle fields aligned with the other two-column fields on iPhone */
+.fields > label { min-width:0; max-width:100%; }
+.fields > label > input, .fields > label > select, .fields > label > .suggest-wrap { display:block; width:100%; min-width:0; max-width:100%; }
+.fields input[type="date"] { width:100%; min-width:0; max-width:100%; -webkit-appearance:auto; appearance:auto; }
+@media (max-width:620px) {
+ .fields {grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px;}
+ .fields input[type="date"], .fields select {font-size:16px;}
+}
+@media (max-width:320px) { .fields {grid-template-columns:minmax(0,1fr);} }
+
+/* v9.8: iOS Safari date control must be explicitly constrained at all nested levels.
+   Both top-row fields use exactly the same 2-column sizing as client/pickup. */
+.fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:12px; row-gap:12px; width:100%; min-width:0; }
+.fields > label { display:flex; flex-direction:column; min-width:0; width:100%; max-width:100%; box-sizing:border-box; }
+.fields > label > input, .fields > label > select, .fields > label > .suggest-wrap { box-sizing:border-box; width:100%; max-width:100%; min-width:0; }
+.fields input[type="date"] { display:block; box-sizing:border-box; width:100%; min-width:0; max-width:100%; -webkit-min-logical-width:0; padding:11px 8px; font-size:16px; line-height:1.35; }
+.fields input[type="date"]::-webkit-date-and-time-value { min-width:0; width:100%; text-align:left; }
+.fields input[type="date"]::-webkit-datetime-edit { min-width:0; padding:0; }
+.fields select { padding-left:10px; padding-right:18px; text-overflow:ellipsis; font-size:16px; }
+@media(max-width:620px){.fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}}
+@media(max-width:340px){.fields{grid-template-columns:minmax(0,1fr);}}
+
+/* v10.2: วันที่และประเภทรถเรียงลงมาทีละแถวเต็มความกว้างบน iPhone และจออื่น */
+main .panel:first-child > .fields:first-of-type > label:nth-child(1),
+main .panel:first-child > .fields:first-of-type > label:nth-child(2) { grid-column: 1 / -1; }
+
+.restoredHeader{background:#081d46;padding:0!important;line-height:0;max-width:100%;overflow:hidden}.restoredHeader img{width:100%;height:auto;display:block;object-fit:contain}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* iPhone Safari: prevent automatic page zoom when form controls receive focus.
+   iOS zooms editable controls whose computed font size is below 16px.
+   Keep the viewport accessible: do not disable pinch zoom. */
+@media screen {
+  input, select, textarea {
+    font-size:16px !important;
+  }
+  .tollItem input, .fields input, .fields select,
+  .group input, .suggest-wrap input {
+    font-size:16px !important;
+  }
+}
+
+/* TLR 10.6 */
+.suggest-list{max-height:min(260px,42vh);overflow-y:scroll;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain}
+.suggest-row{touch-action:pan-y}
+.tollLedger{border:1px solid #b9d5e9;background:#f5faff;border-radius:14px;padding:14px;margin-bottom:16px}
+.tollLedger .ledgerEntry{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,0.85fr) 42px;gap:8px;margin:8px 0;align-items:center}
+.ledgerEntry button{background:#ffeded;color:#a52323;padding:10px 0}
+.ledgerDraft{font-weight:700;color:#24486d;margin:10px 0}
+#ledgerSave.pending{background:#e6b329;color:#342600}#ledgerSave.saved{background:#14834f;color:white}
+.ledgerStatus{min-height:1.4em;color:#175b3c;font-size:13px}
+.ledgerHistory{max-height:210px;overflow:auto;-webkit-overflow-scrolling:touch;margin-top:10px}
+.ledgerHistory table{min-width:0;white-space:normal}
+.ledgerHistory td,.ledgerHistory th{padding:7px;font-size:12px}
+@media(max-width:420px){.tollLedger .ledgerEntry{grid-template-columns:minmax(0,1.1fr) minmax(0,.85fr) 38px;gap:5px}}
+
+/* v10.7: make revenue and toll columns easy to scan in the one main table */
+.triptable thead th:nth-child(10){background:#216b4a;color:#fff}
+.triptable tbody td:nth-child(10){background:#e3f5e9;color:#155a36;font-weight:750}
+.triptable thead th:nth-child(12){background:#216b8b;color:#fff}
+.triptable tbody td:nth-child(12){background:#e0f2fb;color:#124e70;font-weight:750}
+.triptable tbody tr:nth-child(even) td:nth-child(10){background:#d5eddd}
+.triptable tbody tr:nth-child(even) td:nth-child(12){background:#d1e9f6}
+.ledger-manage{background:#e4f2fa;color:#1b5275;border:1px solid #a8cadb;white-space:normal}
+@media print{#printTrips th:nth-child(10),#printTrips td:nth-child(10){background:#e3f5e9!important}#printTrips th:nth-child(12),#printTrips td:nth-child(12){background:#e0f2fb!important}}
+
+/* v10.7: accessible mobile date fields and coordinated section colors */
+#ledgerPanel,#ledgerPanel .tollLedger,#ledgerPanel label{min-width:0;max-width:100%}
+#ledgerPanel .tollLedger{width:100%;overflow:hidden}
+#ledgerDate,#date{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;-webkit-min-logical-width:0;padding:11px 10px;font-size:16px}
+#ledgerDate::-webkit-date-and-time-value,#date::-webkit-date-and-time-value{min-width:0;text-align:left}
+#ledgerPanel .tollLedger>label{width:100%;max-width:100%;padding:0 2px}
+#ledgerPanel .ledgerEntry input{width:100%;min-width:0;font-size:16px}
+main .panel:first-child>.fields:first-of-type{padding:0 2px}
+.triptable thead th:nth-child(7){background:#285a9d}
+.triptable tbody td:nth-child(7){background:#e4eeff;color:#174e94;font-weight:700}
+.triptable thead th:nth-child(8){background:#9c6b1e}
+.triptable tbody td:nth-child(8){background:#fff1cf;color:#805300}
+.triptable thead th:nth-child(9){background:#a65726}
+.triptable tbody td:nth-child(9){background:#ffe7d6;color:#914314}
+.triptable thead th:nth-child(11){background:#74529f}
+.triptable tbody td:nth-child(11){background:#f0e5ff;color:#64408e}
+.triptable tr.ledger-day-row td{background:#edf7fd!important;color:#195473!important;font-weight:650}
+.triptable tr.ledger-day-row td:nth-child(12){background:#ccecf8!important;font-weight:800}
+@media print{#printTrips tr.print-ledger-row td{background:#edf7fd!important}}
+
+/* v10.8 daily A4 report, accessible from the one main trip table */
+.dayOverlay[hidden]{display:none!important}.dayOverlay{position:fixed;inset:0;z-index:200;background:#16283b99;overflow:auto;padding:12px;overscroll-behavior:contain}
+.daySheet{max-width:1030px;margin:10px auto;background:white;border-radius:14px;padding:16px;box-shadow:0 10px 38px #112f4d44}
+.dayToolbar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.dayReport{background:white;color:#192e45;padding:15px 18px;min-height:60vh}.dayBrand{font-weight:800;color:#204b7b;border-bottom:2px solid #204b7b;padding-bottom:8px}
+.dayReport h2{margin:15px 0 7px}.dayReport h3{margin:20px 0 9px;color:#164673}
+.dayScroll{overflow-x:auto}.dayTable{min-width:670px;width:100%;white-space:normal;font-size:12px}.dayTable th{background:#dfeaf7;color:#17395e}.dayTable td{white-space:normal;text-align:left}.dayTable th:last-child,.dayTable td:last-child{text-align:right}
+.dayTotals{margin-top:20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.dayTotals>div{border:1px solid #d4e1ec;padding:10px;background:#f5f9fd;border-radius:7px;display:flex;justify-content:space-between;gap:12px}.dayTotals>div.dayFinal{grid-column:1/-1;background:#dff3e8;color:#155b37;font-weight:800}
+.dayFootnote{font-size:12px;color:#667588;margin-top:20px}.day-action{background:#e4f2fa;color:#164b78;border:1px solid #9bc6db}
+@media(max-width:600px){.daySheet{padding:8px}.dayReport{padding:10px 6px}.dayTotals{grid-template-columns:1fr}.dayTotals>div.dayFinal{grid-column:auto}.dayTable{font-size:11px}}
+@media print{body.day-print-mode>header,body.day-print-mode>main,body.day-print-mode>#printReport{display:none!important}body.day-print-mode>.dayOverlay{display:block!important;position:static!important;background:white!important;padding:0!important;overflow:visible!important}body.day-print-mode .daySheet{box-shadow:none!important;border-radius:0!important;margin:0!important;padding:0!important;max-width:none!important}body.day-print-mode .dayToolbar,body.day-print-mode .dayEditCol,body.day-print-mode .dayReceiptEdit{display:none!important}body.day-print-mode .dayReport{padding:0!important;min-height:0!important}body.day-print-mode .dayScroll{overflow:visible!important}body.day-print-mode .dayTable{min-width:0!important;width:100%!important;table-layout:fixed;font-size:8pt!important}body.day-print-mode .dayTable th,body.day-print-mode .dayTable td{padding:4px 3px!important;overflow-wrap:anywhere}body.day-print-mode .dayTotals{gap:5px!important}body.day-print-mode .dayTotals>div{padding:6px!important}body.day-print-mode .dayReport h3{margin:12px 0 6px!important}}
+.compact-totals{margin-top:14px;border:1px solid #cfdbeb;border-radius:12px;overflow:hidden;background:#fff}.compact-totals h3{background:#193e6d;color:#fff;margin:0;padding:12px 14px}.compact-totals .muted{padding:0 14px}.total-line{display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,auto);gap:12px;align-items:center;padding:12px 14px;border-top:1px solid #dce5f0;font-size:14px}.total-line strong{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:#143b63}.total-final{background:#e9f2ff;font-weight:700}.total-final strong{color:#095b48}@media(max-width:430px){.total-line{grid-template-columns:minmax(0,1fr) minmax(105px,auto);font-size:13px;gap:8px;padding:11px 9px}}
+.fuelStatOpen{width:100%;text-align:left;background:transparent;padding:0;color:#133d6c}.fuelStatOpen strong{font-size:19px;display:block}.fuelStatOpen span{font-size:12px;text-decoration:underline}.fuelStatOpen:hover{color:#176fc9}
+#fuelEstimatePreview{line-height:1.7;white-space:normal}#fuelOverlay .daySheet{max-width:760px}
+
+/* TLR V1.15: full-width trip fields and a roomy notes box. */
+main .panel:first-child > .fields:first-of-type {grid-template-columns:minmax(0,1fr)!important;}
+main .panel:first-child > .fields:first-of-type > label {grid-column:1/-1!important;}
+main .panel:first-child .noteFields {grid-template-columns:minmax(0,1fr)!important;}
+main .panel:first-child .noteFields > label {grid-column:1/-1;min-width:0;}
+#note {display:block;width:100%;max-width:100%;min-width:0;min-height:105px;box-sizing:border-box;resize:vertical;padding:11px;font:inherit;font-size:16px;border:1px solid #becbdc;border-radius:9px;background:#fff;color:#17283e;}
+#note:focus {outline:2px solid #82ade5;outline-offset:0;}
+/* iOS Safari date widgets can overflow narrow grid columns. */
+#fuelLedgerPanel .fields {grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;min-width:0;}
+#fuelLedgerPanel .fields > label {min-width:0;max-width:100%;overflow:hidden;}
+#fuelLedgerPanel .fields input {min-width:0;max-width:100%;width:100%;box-sizing:border-box;}
+#fuelDate {width:100%;max-width:100%;min-width:0;-webkit-min-logical-width:0;min-height:46px;padding:11px 8px;}
+#fuelDate::-webkit-date-and-time-value {min-width:0;text-align:left;}
+#fuelDate::-webkit-datetime-edit {min-width:0;padding:0;}
+@media(max-width:620px){#fuelLedgerPanel .fields {grid-template-columns:minmax(0,1fr)!important;}}
+/* Unified save button states: default blue, unsaved yellow, saved green. */
+button.save-pending{background:#e6b329!important;color:#302300!important}
+button.save-success{background:#14834f!important;color:#fff!important}
+button.save-default{background:#166fc9!important;color:#fff!important}
+</style><style>
+.ledgerTripPicker{grid-column:1/-1;width:100%;min-height:42px;border:1px solid #b8cfe3;border-radius:8px;background:white;padding:8px;font-size:14px}
+.triptable td.trip-actions{min-width:340px;width:340px;text-align:right;white-space:nowrap}
+.trip-actions .compactbtn{vertical-align:middle}
+.trip-actions .day-action{float:left;min-width:160px;text-align:center}
+.trip-actions .editbtn,.trip-actions .danger{min-width:61px}
+.trip-history-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.trip-history-heading h2{margin:0}
+.trip-history-count{background:#e3efff;color:#244d78;border-radius:999px;padding:6px 12px;font-size:14px;font-weight:700}
+#historyMonth{display:block;width:100%;min-height:48px;margin-top:6px;padding:10px 12px;border:1px solid #adc5e4;border-radius:12px;background:#f0f5ff;color:#1b3a60;font:inherit;font-size:16px}
+.trip-actions::after{content:"";display:block;clear:both}
+@media(max-width:620px){.triptable td.trip-actions{min-width:325px;width:325px}.trip-actions .day-action{min-width:150px}}
+
+#quickNav{position:sticky;top:0;z-index:100;background:#eff3f9;padding:7px 8px;box-shadow:0 3px 9px #112c5020}
+.quickNavInner{max-width:1200px;margin:auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+#quickNav button{padding:9px 2px;min-height:48px;font-size:clamp(11px,3vw,14px);line-height:1.3;background:#e0ebfa;color:#173d69;white-space:normal;overflow-wrap:anywhere}
+/* V1.23 — distinct quick navigation colors with readable labels */
+#quickNav .quickNavInner button{background:var(--nav-bg);color:var(--nav-fg,#fff);font-weight:800;box-shadow:inset 0 0 0 1px #00000015}
+#quickNav .quickNavInner button[data-target="tripPanel"]{--nav-bg:#1759a6}
+#quickNav .quickNavInner button[data-target="farePanel"]{--nav-bg:#167347}
+#quickNav .quickNavInner button[data-target="ledgerPanel"]{--nav-bg:#b4470a}
+#quickNav .quickNavInner button[data-target="fuelLedgerPanel"]{--nav-bg:#f4c344;--nav-fg:#352300}
+#quickNav .quickNavInner button[data-target="historyPanel"]{--nav-bg:#7040a0}
+#quickNav .quickNavInner button[aria-current]{box-shadow:inset 0 0 0 2px var(--nav-fg,#fff),0 0 0 1px var(--nav-bg)}
+#quickNav .quickNavInner button:focus-visible{outline:2px solid #112c50;outline-offset:2px}
+#tripPanel,#farePanel,#ledgerPanel,#fuelLedgerPanel,#historyPanel,#editBanner{scroll-margin-top:calc(var(--quick-nav-height,64px) + 8px)}
+@media print{#quickNav{display:none!important}}
+
+/* V1.20 report preview and independent offline PDF export */
+@media screen{#quickNav button{font-size:clamp(10px,2.7vw,14px)} #pdfPreview .daySheet{max-width:1200px} #pdfPreview .dayToolbar{position:sticky;top:0;background:white;z-index:1;padding:8px 0} #pdfPages canvas{width:100%;height:auto;display:block;box-shadow:0 1px 8px #1233;margin:0 auto 12px} #pdfPages{overflow-x:auto}}
+@media print{html,body{overflow:visible!important;height:auto!important} #appNotice,#pdfPreview,#fuelOverlay{display:none!important} #printTrips th:nth-child(n){width:auto} #printTrips td.num{white-space:normal;overflow-wrap:anywhere} #printTrips tr.ledger-day-row td{background:#edf7fd!important}}
+
+/* V1.21 — independent trip search */
+#tripSearchPanel{border:1px solid #adc5e4;background:#f4f8ff;border-radius:12px;padding:13px;margin:14px 0 18px}
+#tripSearchPanel h3{color:#193e6d;margin-bottom:6px}.searchControls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}.searchControls button{min-height:46px}.searchFilters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}.searchFilters label{min-width:0}.searchSummary{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:12px 0;color:#193e6d;font-weight:700}.searchCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:9px;max-height:560px;overflow:auto;overscroll-behavior:contain}.searchCard{padding:12px;background:white;border:1px solid #d4deeb;border-radius:10px;overflow-wrap:anywhere;min-width:0}.searchCard .searchTop{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:9px}.searchCard .searchFare{color:#155a36;font-size:18px;font-weight:800}.searchCard .searchLine{font-size:14px;margin:5px 0}.searchCard .searchLine span{color:#596b80;font-size:12px;display:block}.searchCard .searchFoot{font-size:12px;color:#596b80;margin-top:8px}.searchCard .searchFoot button{margin-top:8px;min-height:36px}.searchCard mark{background:#ffeb9c;color:inherit;border-radius:2px}.searchEmpty{font-size:13px;color:#596b80;padding:8px 0}.searchCards[hidden],#tripSearchResults[hidden]{display:none!important}
+
+.navTripSearch{max-width:1200px;margin:6px auto 0;display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:6px}.navTripSearch input{padding:9px 12px;min-height:44px;background:#fff}.navTripSearch button{display:grid;place-items:center;min-height:44px!important;background:#166fc9!important;color:white!important;padding:0!important}#tripSearchOverlay .daySheet{max-width:980px;min-height:75vh}#tripSearchOverlay #tripSearchPanel{margin:0;border:0;background:transparent;padding:3px}#tripSearchOverlay .searchCards{max-height:none;overflow:visible}#tripSearchOverlay .dayToolbar{position:sticky;top:0;background:white;z-index:2;padding:6px 0} @media print{#tripSearchOverlay{display:none!important}}
+
+/* V1.22: separate A4 portrait search report; original monthly report stays landscape. */
+#tripSearchOverlay .daySheet{max-width:850px}
+#tripSearchPrint{margin-left:auto} #tripSearchTable{width:100%;min-width:780px;white-space:normal;table-layout:fixed;font-size:12px}
+#tripSearchTable th,#tripSearchTable td{overflow-wrap:anywhere;vertical-align:top;padding:7px 5px}
+#tripSearchTable td:nth-child(9){color:#155a36;font-weight:800;background:#e3f5e9}
+#tripSearchTable td:nth-child(n+7){text-align:right;font-variant-numeric:tabular-nums}
+#tripSearchTable mark{background:#ffeb9c;color:inherit}
+#tripSearchTable col:nth-child(1){width:5%}#tripSearchTable col:nth-child(2){width:12%}#tripSearchTable col:nth-child(3){width:11%}#tripSearchTable col:nth-child(4),#tripSearchTable col:nth-child(5),#tripSearchTable col:nth-child(6){width:14%}#tripSearchTable col:nth-child(7),#tripSearchTable col:nth-child(8){width:8%}#tripSearchTable col:nth-child(9){width:12%}
+#tripSearchPrintTitle{display:none}
+@page tripSearchPage{size:A4 portrait;margin:10mm}
+@media print{
+ body.trip-search-print>header,body.trip-search-print>main,body.trip-search-print>#printReport,body.trip-search-print>#appNotice,body.trip-search-print>#quickNav,body.trip-search-print>#dayOverlay,body.trip-search-print>#fuelOverlay,body.trip-search-print>#pdfPreview{display:none!important}
+ body.trip-search-print>#tripSearchOverlay:not([hidden]){display:block!important;position:static!important;inset:auto!important;overflow:visible!important;background:white!important;padding:0!important;page:tripSearchPage}
+ body.trip-search-print #tripSearchOverlay .daySheet{max-width:none;min-height:0;box-shadow:none;margin:0;padding:0;border-radius:0}
+ body.trip-search-print #tripSearchPanel{margin:0;padding:0}
+ body.trip-search-print #tripSearchOverlay .dayToolbar,body.trip-search-print #tripSearchOverlay .searchControls,body.trip-search-print #tripSearchOverlay .searchFilters,body.trip-search-print #tripSearchOverlay .searchIntro,body.trip-search-print #tripSearchHeading{display:none!important}
+ body.trip-search-print #tripSearchPrintTitle{display:block;font-size:13pt;margin:0 0 5mm;color:#193e6d}
+ body.trip-search-print #tripSearchOverlay .scroll{overflow:visible;border:0;border-radius:0}
+ body.trip-search-print #tripSearchTable{min-width:0!important;width:100%;font-size:8pt;table-layout:fixed}
+ body.trip-search-print #tripSearchTable th,body.trip-search-print #tripSearchTable td{padding:3px 2px;line-height:1.35;border:0.5pt solid #aab7c7;white-space:normal;overflow-wrap:anywhere}
+ body.trip-search-print #tripSearchTable thead{display:table-header-group}body.trip-search-print #tripSearchTable tr{break-inside:avoid;page-break-inside:avoid}
+ body.trip-search-print .searchSummary{font-size:10pt;break-after:avoid}
+}
+</style></head><body>
+<header class="restoredHeader"><img src="./header.jpg" alt="QLR รายงานการขนส่งสินค้า ภาพรถ Hino และเสือสีขาว"><span class="sr-only">รายงานการขนส่งสินค้า</span></header><div id="appNotice" style="padding:12px;background:#fff7df;color:#654900;font-size:13px"><b>TLR v1.24 · เว็บแอปออฟไลน์</b> — ข้อมูลเก็บแยกในแต่ละเครื่อง ก่อนย้ายจากไฟล์ HTML เดิม ให้กดสำรอง JSON ในโปรแกรมเก่าและนำเข้า JSON ในเว็บใหม่ สำรองข้อมูลเป็นประจำเพื่อป้องกันข้อมูลหาย</div>
+<nav id="quickNav" aria-label="เมนูลัด"><div class="quickNavInner"><button type="button" data-target="tripPanel" aria-current="location">กลับขึ้นบน</button><button type="button" data-target="farePanel">ค่าขนส่ง</button><button type="button" data-target="ledgerPanel">ค่าทางด่วน</button><button type="button" data-target="fuelLedgerPanel">บันทึกน้ำมัน</button><button type="button" data-target="historyPanel">ประวัติเที่ยววิ่ง</button></div><form id="navTripSearch" class="navTripSearch" role="search"><label class="sr-only" for="navTripQuery">ค้นหางานย้อนหลัง</label><input id="navTripQuery" type="search" placeholder="ค้นหางานย้อนหลัง เช่น โคเบลโก้" autocomplete="off" enterkeyhint="search"><button type="submit" aria-label="ค้นหางาน"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button></form></nav>
+<main><section class="panel" id="tripPanel"><h2>บันทึกเที่ยววิ่ง</h2><p class="hint">ช่องผู้ว่าจ้าง สถานที่รับ และสถานที่ส่งจะแนะนำข้อความที่เคยบันทึก · กด × ข้างชื่อเพื่อลบจากรายการแนะนำ โดยจะถามยืนยันก่อนลบและไม่กระทบเที่ยววิ่งเดิม · กรอกข้อมูลแล้วตรวจผลคำนวณ ก่อนกด “บันทึกเพิ่มแถว” ข้อมูลจะถูกเก็บในเบราว์เซอร์ของเว็บทดลองนี้</p>
+<div class="fields"><label>วันที่<input id="date" type="date"></label><label>ประเภทงาน (รูปแบบรถ)<select id="vehicle"><option>6 ล้อ</option><option selected>6 ล้อพ่วง</option><option>10 ล้อ</option><option>10 ล้อพ่วง</option></select></label><label>ผู้ว่าจ้าง<span class="suggest-wrap"><input id="client" placeholder="ชื่อผู้ว่าจ้าง" autocomplete="off" aria-autocomplete="list" aria-controls="suggest-client" aria-expanded="false"><span id="suggest-client" class="suggest-list" role="listbox" hidden></span></span></label><label>สถานที่รับ<span class="suggest-wrap"><input id="pickup" placeholder="สถานที่รับสินค้า" autocomplete="off" aria-autocomplete="list" aria-controls="suggest-pickup" aria-expanded="false"><span id="suggest-pickup" class="suggest-list" role="listbox" hidden></span></span></label><label>สถานที่ส่ง<span class="suggest-wrap"><input id="dropoff" placeholder="สถานที่ส่งสินค้า" autocomplete="off" aria-autocomplete="list" aria-controls="suggest-dropoff" aria-expanded="false"><span id="suggest-dropoff" class="suggest-list" role="listbox" hidden></span></span></label></div>
+<div class="group"><h3>ระยะทาง / เลขไมล์</h3><div class="groupgrid two"><label>เริ่มงาน · เลขไมล์ (km)<input id="startKm" type="number" min="0" step="0.1" inputmode="decimal" placeholder="385000"></label><label>ระยะทาง / เที่ยวนี้ (km)<input id="runKm" type="number" min="0" step="0.1" inputmode="decimal" placeholder="250"></label><label>จบงาน · เลขไมล์อัตโนมัติ (km)<input id="endKm" type="number" min="0" step="0.1" inputmode="decimal" placeholder="คำนวณอัตโนมัติ" readonly class="readonly"></label></div><output id="distancePreview">ระยะทาง: 0 km</output><p class="hint" id="odometerHint">เลขไมล์จบงาน = เลขไมล์เริ่มงาน + ระยะทางที่วิ่งได้ · เปลี่ยนวันที่แล้วระบบจะนำเลขไมล์จบล่าสุดก่อนหรือในวันที่เลือกมาเติมให้อัตโนมัติ · หากไม่มีประวัติให้กรอกเลขไมล์เริ่มต้นเอง</p></div>
+<div class="group" id="farePanel"><h3>ค่าขนส่ง</h3><div class="groupgrid two"><label>ค่าขนส่ง (บาท)<input id="fare" type="number" min="0" step="0.01" inputmode="decimal" placeholder="11800"></label><label>หักค่าขนส่ง (%)<input id="percent" type="number" min="0" max="100" step="0.01" inputmode="decimal" value="13"></label></div>
+<div class="tollWrap" hidden aria-hidden="true" style="display:none"><label for="toll">ค่าทางด่วนและอื่น ๆ (บาท)</label><input id="toll" type="number" min="0" step="0.01" inputmode="decimal" placeholder="กรอกยอดรวม เช่น 275"><p class="muted" style="margin:7px 0 0">กรอกยอดรวมได้ที่นี่ หากต้องการแยกหลายรายการให้ใช้เมนู “บันทึกค่าทางด่วนและอื่น ๆ ย้อนหลัง”</p>
+<button type="button" id="tollToggle" class="secondary tollToggle" aria-expanded="false" hidden style="display:none">＋ เพิ่มค่าทางด่วน / ค่าใช้จ่ายหลายรายการ</button>
+<div id="tollDetailPanel" hidden style="display:none"><div id="tollItems"></div><button type="button" id="tollAdd" class="secondary tollAdd">＋ เพิ่มรายการอีกใบ</button><p class="muted">ชื่อด่านหรือรายการไม่บังคับ · ยอดรวมคำนวณจากทุกรายการอัตโนมัติ</p></div>
+</div>
+<div class="group"><h3>ค่าน้ำมันประมาณการของเที่ยวนี้</h3><p class="hint">คำนวณจากระยะทาง ÷ อัตราสิ้นเปลืองประเภทรถ × ราคาที่เติมจริงล่าสุดก่อนหรือในวันวิ่ง (ย้อนหลังข้ามเดือนได้) ไม่ใช่ยอดจ่ายจริง</p><output id="fuelEstimatePreview">—</output></div>
+<div class="fields noteFields"><label>หมายเหตุ<textarea id="note" rows="3" placeholder="ถ้ามี"></textarea></label></div>
+<div id="editBanner" class="editing" hidden>กำลังแก้ไขเที่ยววิ่ง <span id="editNum"></span> — เปลี่ยนข้อมูลแล้วกด “บันทึกการแก้ไข” เพื่ออัปเดตแถวเดิม</div><div class="preview" id="tripPreview">ผลคำนวณเที่ยวนี้: —</div><div class="buttons"><button id="save" type="button">บันทึกเพิ่มแถว</button><button id="cancelEdit" type="button" class="secondary" hidden>ยกเลิกการแก้ไข</button><button id="demo" type="button" class="secondary">ลองกรอกตัวอย่าง</button><button id="clear" type="button" class="secondary">ล้างช่องกรอก</button></div><div class="status" id="status" role="status" aria-live="polite"></div></section>
+<section class="panel" id="ledgerPanel"><h2>บันทึกค่าทางด่วนและอื่น ๆ ย้อนหลัง</h2>
+<p class="hint">เลือกวันที่ กรอกชื่อด่านหรือค่าใช้จ่ายอื่น ๆ (ไม่บังคับ) และจำนวนเงินแต่ละรายการ แล้วกดบันทึก ยอดจะรวมในรายงานประจำวันของวันที่เลือกโดยอัตโนมัติ แม้ยังไม่มีเที่ยววิ่งในวันนั้น</p>
+<div class="tollLedger"><label>วันที่ของค่าทางด่วน<input id="ledgerDate" type="date"></label>
+<div id="ledgerDraftRows"></div><p class="muted">เลือกเที่ยววิ่งให้แต่ละรายการได้ หากไม่เลือก ระบบจะรวมไว้ที่เที่ยวสุดท้ายของวัน</p>
+<button type="button" id="ledgerAdd" class="secondary">＋ เพิ่มค่าใช้จ่ายอีกรายการ</button>
+<div id="ledgerDraftTotal" class="ledgerDraft">ยอดรอบนี้ 0.00 บาท</div>
+<button type="button" id="ledgerSave" class="saved">บันทึกค่าทางด่วนและอื่น ๆ</button>
+<div id="ledgerStatus" class="ledgerStatus" role="status"></div></div>
+<div class="ledgerStatus" id="ledgerDaySummary">รายการที่บันทึกในวันที่เลือกจะแสดงในตารางเที่ยววิ่งด้านล่าง</div></section>
+<section class="panel" id="fuelSettingsPanel"><h2>ตั้งค่าอัตราสิ้นเปลืองเพื่อประมาณการ</h2><div class="fields"><label>6 ล้อ (กม./ลิตร)<input id="rate6" type="number" min="0.1" step="0.1" inputmode="decimal"></label><label>6 ล้อพ่วง (กม./ลิตร)<input id="rate6t" type="number" min="0.1" step="0.1" inputmode="decimal"></label><label>10 ล้อ (กม./ลิตร)<input id="rate10" type="number" min="0.1" step="0.1" inputmode="decimal"></label><label>10 ล้อพ่วง (กม./ลิตร)<input id="rate10t" type="number" min="0.1" step="0.1" inputmode="decimal"></label><label>ราคาน้ำมันสำรองเมื่อยังไม่มีประวัติ (บาท/ลิตร)<input id="fallbackFuel" type="number" min="0.01" step="0.01" inputmode="decimal"></label></div><div class="buttons"><button type="button" id="rateSave" class="secondary">บันทึกอัตราประเภทรถ</button></div><p id="rateStatus" class="status"></p></section>
+<section class="panel" id="fuelLedgerPanel"><h2>บันทึกการเติมน้ำมันจริง (แยกจากเที่ยววิ่ง)</h2><p class="hint">บันทึกวันที่เติม ยอดเงิน และราคาต่อลิตรได้แม้ไม่มีเที่ยววิ่ง · ระบบคำนวณลิตรให้ และเก็บประวัติย้อนหลังข้ามเดือน</p>
+<div class="fields"><label>วันที่เติม<input id="fuelDate" type="date"></label><label>จำนวนเงินที่เติม (บาท)<input id="fuelAmount" type="number" min="0.01" step="0.01" inputmode="decimal"></label><label>ราคาต่อลิตร (บาท)<input id="fuelPrice" type="number" min="0.01" step="0.01" inputmode="decimal"></label><label>ลิตรที่เติม (คำนวณ)<input id="fuelLiters" readonly class="readonly"></label></div>
+<div class="buttons"><button id="fuelSave" type="button">＋ บันทึกการเติมน้ำมัน</button><button id="fuelClear" type="button" class="secondary">ล้างช่อง</button></div><p class="status" id="fuelStatus" role="status"></p></section>
+<section class="panel" id="historyPanel" aria-labelledby="historyHeading">
+<div class="trip-history-heading"><h2 id="historyHeading">ประวัติเที่ยววิ่ง</h2><span id="historyCount" class="trip-history-count" role="status">0 เที่ยว</span></div>
+<label for="historyMonth">เลือกเดือนในประวัติ</label>
+<select id="historyMonth"></select>
+<p class="hint">เลื่อนซ้าย–ขวาเพื่อดูรายละเอียดทั้งหมด ปุ่มแก้ไขและลบอยู่ท้ายแถว · น้ำมันและค่าน้ำมันรายเที่ยวเป็นค่าประมาณจากระยะทางและราคาย้อนหลัง · ยอดเติมจริงแยกอยู่ในสรุปรายเดือน ส่วนระยะทางรวมทั้งเดือนใช้เลขไมล์เริ่มงานของรายการแรกในเดือนถึงเลขไมล์จบงานล่าสุดในเดือนที่เลือก</p>
+<div class="scroll"><table class="triptable"><thead><tr><th>No.</th><th>วันที่</th><th>ประเภทงาน (รูปแบบรถ)</th><th>ผู้ว่าจ้าง</th><th>สถานที่รับ</th><th>สถานที่ส่ง</th><th>ระยะทาง (km)</th><th>น้ำมันประมาณการ (ลิตร)</th><th>ค่าน้ำมันประมาณการ (บาท)</th><th>ค่าขนส่ง (บาท)</th><th>หัก (%)</th><th>ค่าทางด่วนและอื่น ๆ (บาท)</th><th>หมายเหตุ</th><th>จัดการ</th></tr></thead>
+<tbody id="rows"><tr><td colspan="14" class="empty">ยังไม่มีรายการ</td></tr></tbody>
+</table></div>
+<section class="compact-totals" aria-label="สรุปยอดท้ายตาราง"><h3>สรุปยอดท้ายตาราง</h3><p class="muted">ยอดรวมของเดือนที่เลือก · ต้นทุนน้ำมันเป็นค่าประมาณรายเที่ยว</p>
+<div class="total-line"><span>ระยะทางรวมทั้งเดือน</span><strong id="grandDistance">0 km</strong></div>
+<div class="total-line"><span>น้ำมันประมาณการ</span><strong id="grandLiters">0 ลิตร</strong></div>
+<div class="total-line"><span>ค่าน้ำมันประมาณการรวม</span><strong id="grandFuel">0.00 บาท</strong></div>
+<div class="total-line"><span>ยอดเงินหักเปอร์เซ็นต์ค่าขนส่งรวม</span><strong id="grandDeduction">0.00 บาท</strong></div>
+<div class="total-line total-final"><span>เงินคงเหลือโดยประมาณหลังหักต้นทุนและค่าใช้จ่าย</span><strong id="grandBalance">0.00 บาท</strong></div></section>
+<div class="buttons"><button id="csv" type="button" class="secondary">ส่งออก CSV</button><button id="backup" type="button" class="secondary">สำรอง JSON</button><button id="importButton" type="button" class="secondary">นำเข้า JSON</button><input id="importFile" hidden type="file" accept=".json,application/json"></div><p class="muted">ข้อมูลบันทึกอยู่ในเบราว์เซอร์ของเว็บไซต์นี้ แนะนำให้สำรอง JSON เป็นระยะ และก่อนนำเข้าข้อมูลเก่าทับข้อมูลปัจจุบัน</p></section>
+<section class="panel"><div class="flex"><h2 style="margin:0">สรุปประจำเดือน</h2><label>เลือกเดือน<input id="month" type="month"></label></div><div class="buttons"><button id="printMonth" type="button">🖨 ดูรายงาน A4 แนวนอน / พิมพ์</button><button id="saveMonthPdf" type="button" class="secondary">↓ บันทึก PDF โดยตรง</button></div><p class="hint">รายงานจะพิมพ์เฉพาะเที่ยววิ่งของเดือนที่เลือก ระยะทางรวมใช้เลขไมล์ต้นเดือนที่มีข้อมูลถึงรายการล่าสุดที่มีเลขไมล์ หากรายการมากจะแบ่งหลายหน้าอัตโนมัติ</p><div class="stats sectiongap"><div class="stat"><small>เที่ยววิ่งที่บันทึก</small><strong id="mTrips">0 เที่ยว</strong></div><div class="stat"><small>ระยะทางรวมทั้งเดือน</small><strong id="mDistance">0 km</strong></div><div class="stat"><small>น้ำมันที่เติมจริง</small><strong id="mLiters">0 ลิตร</strong></div><div class="stat"><small>ค่าน้ำมันที่เติมรวม · แตะดูรายละเอียด</small><button type="button" id="mFuelOpen" class="fuelStatOpen"><strong id="mFuel">0 บาท</strong><span>ดูวันที่เติมและจำนวนลิตร ›</span></button></div><div class="stat"><small>อัตราสิ้นเปลืองเฉลี่ย (ประมาณ)</small><strong id="mEfficiency">— กม./ลิตร</strong></div><div class="stat"><small>สัดส่วนค่าน้ำมันต่อรายได้หลังหัก %</small><strong id="mFuelRatio">—</strong></div></div>
+<div class="group sectiongap"><h3>เลขไมล์เริ่มต้นเดือน – เลขไมล์จบงานล่าสุด</h3><div class="stats"><div class="stat"><small>เลขไมล์เริ่มงานแรกของเดือน</small><strong id="mStart">—</strong></div><div class="stat"><small>เลขไมล์จบงานล่าสุด</small><strong id="mEnd">—</strong></div><div class="stat"><small>ผลต่างเลขไมล์</small><strong id="mOdo">—</strong></div></div><p class="muted">สูตรระยะทาง: เลขไมล์เริ่มงานที่บันทึกไว้เป็นครั้งแรกของเดือน ถึงเลขไมล์จบงานครั้งล่าสุดของเดือน โดยข้ามรายการที่ไม่มีเลขไมล์ (ค่า 0) · รวมระยะทางรถเปล่าที่อยู่ระหว่างเลขไมล์ทั้งสองด้วย · สูตรเฉลี่ย: ระยะทางสะสม ÷ ลิตรน้ำมันที่เติมสะสมในเดือน โดยไม่ใช้จำนวนเงินเป็นตัวหาร</p></div>
+<div class="scroll sectiongap"><table class="monthlytbl"><tbody><tr><td>ค่าขนส่งรวม</td><td id="mFare">0.00 บาท</td></tr><tr><td>หักเปอร์เซ็นต์ค่าขนส่งรวม</td><td id="mDeduct">−0.00 บาท</td></tr><tr class="subtotal"><td>ค่าขนส่งสุทธิหลังหักเปอร์เซ็นต์</td><td id="mNetFare">0.00 บาท</td></tr><tr><td>หักค่าน้ำมันที่เติมจริง</td><td id="mFuelExpense">−0.00 บาท</td></tr><tr><td>หักค่าทางด่วนและอื่น ๆ</td><td id="mToll">−0.00 บาท</td></tr><tr class="subtotal"><td>ค่าใช้จ่ายที่บันทึกไว้รวม</td><td id="mExpenses">0.00 บาท</td></tr><tr class="final"><td>เงินคงเหลือหลังหักค่าใช้จ่ายที่บันทึก</td><td id="mBalance">0.00 บาท</td></tr></tbody></table></div>
+<p class="muted warning">หมายเหตุ: น้ำมันที่เติมแต่ละครั้งอาจใช้ต่อเนื่องหลายวัน สรุป กม./ลิตร เป็นค่าเฉลี่ยประมาณจากยอดเติมสะสมของเดือน ไม่ใช่น้ำมันที่ใช้จริงอย่างแม่นยำ เพราะอาจมีน้ำมันคงเหลือในถัง · ค่าเติมน้ำมันเป็นเงินบาทยังเก็บไว้ตามรายการแยกจากสูตร กม./ลิตร · เงินคงเหลือยังไม่ใช่กำไรสุทธิ</p></section>
+<section class="panel"><p class="muted">ต้นแบบนี้เป็นเว็บไซต์แยกจาก TLR เดิม กรุณาอย่าอัปโหลดทับโปรเจกต์เดิมจนกว่าจะทดสอบแล้วว่าถูกต้อง ข้อมูลจะเก็บในเบราว์เซอร์ของเว็บไซต์ทดลองนี้ และควรสำรอง JSON เป็นระยะ</p></section>
+</main>
+<section id="tripSearchOverlay" class="dayOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="tripSearchHeading"><div class="daySheet"><div class="dayToolbar"><button id="tripSearchClose" type="button" class="secondary">← กลับหน้าหลัก</button><button id="tripSearchPrint" type="button" disabled>พิมพ์ / บันทึก PDF (A4 แนวตั้ง)</button></div><section id="tripSearchPanel" aria-labelledby="tripSearchHeading"><h3 id="tripSearchHeading">ค้นหางานย้อนหลัง</h3><p class="hint searchIntro">พิมพ์คำบางส่วน เช่น โคเบลโก้ เพื่อดูงานที่เคยบันทึกและค่าขนส่ง โดยไม่กระทบยอดสรุปประจำเดือน</p>
+<div class="searchControls"><label for="tripSearchQuery">คำค้นหา<input id="tripSearchQuery" type="search" placeholder="เช่น โคเบลโก้" autocomplete="off" enterkeyhint="search"></label><button id="tripSearchClear" type="button" class="secondary">ล้าง</button></div>
+<div class="searchFilters"><label>ค้นหาจาก<select id="tripSearchField"><option value="all">ทุกช่อง</option><option value="client">ผู้ว่าจ้าง</option><option value="pickup">สถานที่รับ</option><option value="dropoff">สถานที่ส่ง</option><option value="vehicle">ประเภทงาน / รถ</option><option value="note">หมายเหตุ</option></select></label><label>ช่วงเวลา<select id="tripSearchScope"><option value="all">ทุกเดือนที่บันทึก</option><option value="month">เฉพาะเดือนที่เลือก</option></select></label></div>
+<div id="tripSearchResults" hidden><h2 id="tripSearchPrintTitle">TLR · รายงานผลการค้นหางาน</h2><p id="tripSearchMeta" class="hint"></p><div class="searchSummary" role="status" aria-live="polite"><span id="tripSearchCount"></span><span id="tripSearchFare"></span></div><div class="scroll"><table id="tripSearchTable"><colgroup><col><col><col><col><col><col><col><col><col></colgroup><thead><tr><th scope="col">No.</th><th scope="col">วันที่</th><th scope="col">ประเภทงาน (รูปแบบรถ)</th><th scope="col">ผู้ว่าจ้าง</th><th scope="col">สถานที่รับ</th><th scope="col">สถานที่ส่ง</th><th scope="col">ระยะทาง (กม.)</th><th scope="col">น้ำมันประมาณการ (ลิตร)</th><th scope="col">ค่าขนส่งเต็ม (บาท)</th></tr></thead><tbody id="tripSearchRows"></tbody></table></div></div></section></div></section>
+<section id="fuelOverlay" class="dayOverlay" hidden role="dialog" aria-modal="true" aria-label="รายละเอียดการเติมน้ำมัน"><div class="daySheet"><div class="dayToolbar"><button id="fuelClose" class="secondary" type="button">← กลับไปสรุปรายเดือน</button><h2 id="fuelHeading">รายละเอียดการเติมน้ำมัน</h2></div><p class="hint">รายการเติมจริงแยกจากค่าน้ำมันประมาณการเที่ยววิ่ง · เปลี่ยนเดือนจากหน้าสรุปได้</p><div class="scroll"><table class="monthlytbl" style="min-width:600px"><thead><tr><th>วันที่เติม</th><th>จำนวนเงิน (บาท)</th><th>บาท/ลิตร</th><th>จำนวนลิตร</th><th>จัดการ</th></tr></thead><tbody id="fuelDetailRows"></tbody></table></div><p id="fuelDetailTotal" class="preview"></p></div></section>
+<section id="dayOverlay" class="dayOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="dayHeading">
+ <div class="daySheet"><div class="dayToolbar"><button type="button" id="dayClose" class="secondary">← กลับไปตาราง</button><button type="button" id="dayPrint">🖨 พิมพ์ / บันทึก PDF</button></div>
+ <article id="dayReport" class="dayReport"><div class="dayBrand">TLR · รายงานประจำวัน</div><h2 id="dayHeading"></h2><p id="dayMeta"></p>
+ <h3>รายละเอียดเที่ยววิ่ง</h3><div class="dayScroll"><table class="dayTable"><thead><tr><th>เที่ยว</th><th>รูปแบบรถ / ผู้ว่าจ้าง</th><th>รับ → ส่ง</th><th>กม.</th><th>ค่าขนส่ง</th><th>หัก %</th><th>น้ำมัน</th><th>ค่าทางด่วนและอื่น ๆ</th></tr></thead><tbody id="dayTrips"></tbody></table></div>
+ <h3>รายละเอียดค่าทางด่วนประจำวัน</h3><div class="dayScroll"><table class="dayTable"><thead><tr><th>ลำดับ</th><th>ชื่อด่าน / รายการ</th><th>จำนวนเงิน (บาท)</th><th class="dayEditCol">จัดการ</th></tr></thead><tbody id="dayTolls"></tbody></table></div>
+ <div id="dayTotals" class="dayTotals"></div><p class="dayFootnote">ยอดคงเหลือเป็นยอดหลังหักค่าใช้จ่ายที่บันทึกไว้ ไม่ใช่กำไรสุทธิ · ค่าทางด่วนของวันถูกหักเพียงครั้งเดียว</p></article>
+ </div>
+</section>
+<section id="pdfPreview" class="dayOverlay" hidden role="dialog" aria-modal="true" aria-label="ตัวอย่างรายงาน A4"><div class="daySheet"><div class="dayToolbar"><button type="button" id="pdfClose" class="secondary">← กลับ</button><button type="button" id="pdfNativePrint">🖨 พิมพ์</button><button type="button" id="pdfSave">↓ บันทึก PDF</button><button type="button" id="pdfShare" class="secondary" hidden>แชร์ PDF / บันทึกไปยังไฟล์</button></div><p class="hint">รายงาน A4 แนวนอน · บันทึก PDF ได้โดยไม่ต้องเปิดหน้าต่างพิมพ์ หากใช้ iPhone สามารถเลือกแชร์ PDF แล้วบันทึกไปยังแอปไฟล์ได้</p><p id="pdfStatus" role="status" class="status"></p><div id="pdfPages"></div></div></section>
+<section id="printReport" aria-label="รายงานรายเดือนสำหรับพิมพ์">
+  <div class="print-brand"><strong>TLR</strong><div><h1>รายงานบันทึกเที่ยววิ่งรถบรรทุก</h1><p id="printPeriod">ประจำเดือน —</p></div></div>
+  <p class="print-note">รายงานจากข้อมูลเที่ยววิ่งที่บันทึกใน TLR — จัดทำ ณ <span id="printGenerated"></span></p>
+  <table id="printTrips"><thead><tr><th>No.</th><th>วันที่</th><th>ประเภทงาน (รูปแบบรถ)</th><th>ผู้ว่าจ้าง</th><th>สถานที่รับ</th><th>สถานที่ส่ง</th><th>ระยะทาง<br>(km)</th><th>น้ำมันประมาณการ<br>(ลิตร)</th><th>ค่าน้ำมันประมาณการ<br>(บาท)</th><th>ค่าขนส่ง<br>(บาท)</th><th>หัก % / บาท</th><th>ค่าทางด่วนและอื่น ๆ<br>(บาท)</th><th>คงเหลือ<br>(บาท)</th><th>หมายเหตุ</th></tr></thead><tbody id="printRows"></tbody></table>
+  <div class="print-summary"><h2>สรุปยอดประจำเดือน</h2><div class="print-sumgrid" id="printSummary"></div><p class="print-disclaimer">หมายเหตุ: รายงานเที่ยววิ่งใช้ค่าน้ำมันประมาณการ ยอดเติมจริงแสดงแยกต่างหาก ค่าเฉลี่ยในรายงานนี้ใช้ระยะทางรวม ÷ ลิตรประมาณการ ส่วนหน้าสรุปประจำเดือนใช้ลิตรเติมจริง เงินคงเหลือไม่ใช่กำไรสุทธิ</p></div>
+</section>
+
+<script>
+(function(){'use strict';
+const $=id=>document.getElementById(id), key='tlr-table-monthly-v3-20261113'; // ใช้พื้นที่ข้อมูลรุ่น 3 ต่อ เพื่อรักษาข้อมูลเก่าบนโดเมนเดิม
+const ids=['date','vehicle','client','pickup','dropoff','startKm','endKm','fare','percent','note'];
+const numeric=['startKm','endKm','toll','fare','percent'];
+let tollDetails=[];let tollDetailMode=false;
+const tollCost=x=>clamp(x.toll)+clamp(x.other);
+function renderTollItems(){
+ const area=$('tollItems');area.replaceChildren();
+ tollDetails.forEach((item,i)=>{
+  const row=document.createElement('div');row.className='tollItem';
+  const name=document.createElement('input');name.type='text';name.placeholder='ชื่อด่าน / รายการ';name.value=item.name||'';name.setAttribute('aria-label','ชื่อรายการที่ '+(i+1));
+  const amount=document.createElement('input');amount.type='number';amount.min='0';amount.step='0.01';amount.inputMode='decimal';amount.placeholder='บาท';amount.value=item.amount??'';amount.setAttribute('aria-label','จำนวนเงินรายการที่ '+(i+1));
+  const del=document.createElement('button');del.type='button';del.textContent='×';del.setAttribute('aria-label','ลบรายการที่ '+(i+1));
+  name.addEventListener('input',()=>{tollDetails[i].name=name.value});
+  amount.addEventListener('input',()=>{tollDetails[i].amount=amount.value;syncTollTotal()});
+  del.addEventListener('click',()=>{tollDetails.splice(i,1);renderTollItems();syncTollTotal()});
+  row.append(name,amount,del);area.append(row);
+ });
+ if(tollDetailMode){const sum=document.createElement('div');sum.className='tollSum';sum.id='tollSum';area.append(sum)}
+ syncTollTotal();
+}
+function syncTollTotal(){
+ if(!tollDetailMode)return;
+ const total=tollDetails.reduce((sum,item)=>sum+clamp(item.amount),0);
+ $('toll').value=total?String(Math.round(total*100)/100):'';
+ $('toll').readOnly=true;
+ const el=$('tollSum');if(el)el.textContent='ยอดรวม '+total.toLocaleString('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2})+' บาท';
+ calc();
+}
+function setTollMode(enabled,details=[]){
+ tollDetailMode=enabled;tollDetails=details.map(item=>({name:String(item.name||''),amount:String(item.amount??'')}));
+ $('toll').readOnly=enabled;$('tollDetailPanel').hidden=!enabled;
+ $('tollToggle').setAttribute('aria-expanded',String(enabled));
+ $('tollToggle').textContent=enabled?'← เปลี่ยนเป็นกรอกยอดรวมช่องเดียว':'＋ เพิ่มค่าทางด่วน / ค่าใช้จ่ายหลายรายการ';
+ if(enabled && !tollDetails.length)tollDetails=[{name:'',amount:''}];
+ if(enabled)renderTollItems();else{$('tollItems').replaceChildren();calc()}
+}
+$('tollToggle').addEventListener('click',()=>{
+ if(tollDetailMode){const current=val('toll');setTollMode(false);$('toll').value=current;calc();return}
+ const current=clamp(val('toll'));setTollMode(true,current?[{name:'',amount:String(current)}]:[]);
+});
+$('tollAdd').addEventListener('click',()=>{tollDetails.push({name:'',amount:''});renderTollItems()});
+
+const val=id=>$(id).value;
+const number=v=>{const n=Number(v);return Number.isFinite(n)?n:0};
+const clamp=v=>Math.max(0,number(v));
+const f=n=>number(n).toLocaleString('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2});
+const short=n=>number(n).toLocaleString('th-TH',{maximumFractionDigits:2});
+const money=n=>f(n)+' บาท';
+let entries=[], editingIndex=null;
+let ledgerEntries=[];
+let fuelEntries=[];
+const fuelKey=key+'-separate-fuel-v1';
+const fuelRatesKey=key+'-vehicle-consumption-v1';
+const defaultRates={'6 ล้อ':5.8,'6 ล้อพ่วง':4.5,'10 ล้อ':5.5,'10 ล้อพ่วง':3.5};
+let vehicleRates={...defaultRates};
+try{const o=JSON.parse(proStorage.getItem(fuelRatesKey)||'{}');for(const k of Object.keys(defaultRates))if(Number(o[k])>0)vehicleRates[k]=Number(o[k])}catch(e){}
+const fallbackPriceKey=key+'-fuel-fallback-v1';
+let fallbackPrice=Number(proStorage.getItem(fallbackPriceKey))||40;
+function persistFuel(){try{proStorage.setItem(fuelKey,JSON.stringify(fuelEntries));return true}catch(e){$('fuelStatus').textContent='พื้นที่จัดเก็บไม่พอ กรุณาสำรองข้อมูล';return false}}
+function monthFuel(month){return fuelEntries.filter(x=>x.date.slice(0,7)===month)}
+function latestFuelPrice(date){const list=fuelEntries.filter(x=>x.date<=date&&x.price>0).sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id));return list.length?{price:list[0].price,date:list[0].date,fallback:false}:{price:fallbackPrice,date:'',fallback:true}}
+function estimatedFuel(x){const distance=x.startKm>0&&x.endKm>=x.startKm?x.endKm-x.startKm:0,rate=vehicleRates[x.vehicle]||5,liters=distance/rate,src=latestFuelPrice(x.date);return {distance,rate,liters,oil:liters*src.price,src}}
+function renderFuelInput(){const a=Number($('fuelAmount').value),p=Number($('fuelPrice').value);$('fuelLiters').value=a>0&&p>0?f(a/p):''}
+function closeFuelDetails(){$('fuelOverlay').hidden=true;document.body.style.overflow=''}
+function showFuelDetails(){const month=$('month').value,rows=monthFuel(month).sort((a,b)=>a.date.localeCompare(b.date)||a.id.localeCompare(b.id));$('fuelHeading').textContent='รายละเอียดการเติมน้ำมัน · '+month;const body=$('fuelDetailRows');body.replaceChildren();for(const item of rows){const tr=document.createElement('tr');[item.date,f(item.amount),f(item.price),f(item.amount/item.price)].forEach(v=>createCell(tr,v));const td=document.createElement('td');const ed=document.createElement('button');ed.type='button';ed.className='secondary compactbtn';ed.textContent='แก้ไข';ed.onclick=()=>{const amount=prompt('จำนวนเงินที่เติม (บาท)',String(item.amount));if(amount===null)return;const price=prompt('ราคาต่อลิตร (บาท)',String(item.price));if(price===null)return;const date=prompt('วันที่เติม YYYY-MM-DD',item.date);if(date===null)return;if(!(Number(amount)>0&&Number(price)>0&&/^\d{4}-\d{2}-\d{2}$/.test(date)&&!Number.isNaN(Date.parse(date)))){alert('ข้อมูลไม่ถูกต้อง');return}Object.assign(item,{date,amount:Number(amount),price:Number(price)});persistFuel();renderMonth();showFuelDetails()};const del=document.createElement('button');del.type='button';del.className='danger compactbtn';del.textContent='ลบ';del.onclick=()=>{if(!confirm('ลบรายการเติมน้ำมันวันที่ '+item.date+' ?'))return;fuelEntries=fuelEntries.filter(x=>x.id!==item.id);persistFuel();renderMonth();showFuelDetails()};td.append(ed,del);tr.append(td);body.append(tr)}if(!rows.length){const tr=document.createElement('tr'),td=createCell(tr,'ยังไม่มีรายการเติมน้ำมันในเดือนนี้');td.colSpan=5;body.append(tr)}$('fuelDetailTotal').textContent='รวม '+rows.length+' ครั้ง · '+money(rows.reduce((a,x)=>a+x.amount,0))+' · '+short(rows.reduce((a,x)=>a+x.amount/x.price,0))+' ลิตร';$('fuelOverlay').hidden=false;document.body.style.overflow='hidden'}
+// Save indicators do not change data or the calculation rules.
+const saveButtonLabels={save:'บันทึกเพิ่มแถว',fuelSave:'＋ บันทึกการเติมน้ำมัน',rateSave:'บันทึกอัตราประเภทรถ',ledgerSave:'บันทึกค่าทางด่วนและอื่น ๆ'};
+function saveButtonState(id,state,label){const b=$(id);if(!b)return;b.classList.remove('pending','saved','save-pending','save-success','save-default','secondary');b.classList.add(state==='saved'?'save-success':state==='pending'?'save-pending':'save-default');b.textContent=label||(state==='saved'?'✓ บันทึกแล้ว':saveButtonLabels[id]);}
+function tripSaveState(state){saveButtonState('save',state,editingIndex!==null?(state==='saved'?'✓ บันทึกการแก้ไขแล้ว':'บันทึกการแก้ไข'):(state==='saved'?'✓ บันทึกแล้ว':'บันทึกเพิ่มแถว'));}
+const rateIds={'6 ล้อ':'rate6','6 ล้อพ่วง':'rate6t','10 ล้อ':'rate10','10 ล้อพ่วง':'rate10t'};
+for(const [k,id] of Object.entries(rateIds))$(id).value=vehicleRates[k];$('fallbackFuel').value=fallbackPrice;
+$('rateSave').onclick=()=>{for(const [k,id] of Object.entries(rateIds)){const n=Number($(id).value);if(!(n>0)){ $('rateStatus').textContent='อัตราต้องมากกว่า 0';return}vehicleRates[k]=n}if(!(Number($('fallbackFuel').value)>0)){$('rateStatus').textContent='ราคาสำรองต้องมากกว่า 0';return}fallbackPrice=Number($('fallbackFuel').value);proStorage.setItem(fuelRatesKey,JSON.stringify(vehicleRates));proStorage.setItem(fallbackPriceKey,String(fallbackPrice));$('rateStatus').textContent='บันทึกอัตราแล้ว';saveButtonState('rateSave','saved');calc();renderMonth()};
+$('fuelClose').onclick=closeFuelDetails;$('mFuelOpen').onclick=showFuelDetails;$('fuelOverlay').addEventListener('click',e=>{if(e.target===$('fuelOverlay'))closeFuelDetails()});
+$('fuelAmount').addEventListener('input',renderFuelInput);$('fuelPrice').addEventListener('input',renderFuelInput);$('fuelClear').onclick=()=>{for(const id of ['fuelAmount','fuelPrice','fuelLiters'])$(id).value='';$('fuelStatus').textContent='';saveButtonState('fuelSave','default')};
+$('fuelSave').onclick=()=>{const date=$('fuelDate').value,a=Number($('fuelAmount').value),p=Number($('fuelPrice').value);if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!(a>0&&p>0)){ $('fuelStatus').textContent='กรุณาใส่วันที่ ยอดเติม และราคาต่อลิตรที่มากกว่า 0';return}const item={id:'fuel-'+Date.now()+'-'+Math.random().toString(36).slice(2),date,amount:a,price:p};fuelEntries.push(item);if(!persistFuel()){fuelEntries.pop();return}saveButtonState('fuelSave','saved');$('fuelStatus').textContent='บันทึกวันที่ '+date+' · '+money(a)+' · '+f(a/p)+' ลิตร';$('fuelAmount').value='';$('fuelPrice').value='';renderFuelInput();$('month').value=date.slice(0,7);renderMonth()};
+
+// Stable identifiers keep receipt assignments attached to the correct trip across edits and ordering changes.
+function newTripId(){return 'trip-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10)}
+function tripsForDate(date){return entries.map((x,i)=>({x,i})).filter(o=>o.x.date===date)}
+function tripForReceipt(receipt){const day=tripsForDate(receipt.date);return day.find(o=>o.x.tripId===receipt.tripId)||day[day.length-1]||null}
+function expenseForTrip(raw){const x=normalized(raw);return tollCost(x)+ledgerEntries.reduce((sum,r)=>{const owner=tripForReceipt(r);return sum+(owner&&owner.x.tripId===x.tripId?clamp(r.amount):0)},0)}
+function optionsForDay(date,selected){const options=[{value:'',label:'อัตโนมัติ: งานสุดท้าย'}];tripsForDate(date).forEach((o,i)=>options.push({value:o.x.tripId,label:'งานที่ '+(i+1)+' — '+(o.x.client||o.x.pickup||'เที่ยววิ่ง')}));return options}
+function makeTripPicker(date,selected,onChange){const select=document.createElement('select');select.setAttribute('aria-label','เลือกเที่ยววิ่ง');for(const o of optionsForDay(date,selected)){const el=document.createElement('option');el.value=o.value;el.textContent=o.label;select.append(el)}select.value=optionsForDay(date,selected).some(o=>o.value===selected)?selected:'';select.addEventListener('change',()=>onChange(select.value));return select}
+
+const ledgerKey=key+'-dated-tolls-v1';
+try{const old=JSON.parse(proStorage.getItem(ledgerKey)||'[]');if(Array.isArray(old))ledgerEntries=old.filter(x=>x&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&Number.isFinite(Number(x.amount))&&Number(x.amount)>=0).map(x=>({date:x.date,name:String(x.name||''),amount:clamp(x.amount),tripId:String(x.tripId||'')}))}catch(e){}
+const datedToll=date=>ledgerEntries.reduce((a,x)=>a+(x.date===date?clamp(x.amount):0),0);
+const ledgerMonth=month=>ledgerEntries.reduce((a,x)=>a+(x.date.slice(0,7)===month?clamp(x.amount):0),0);
+let ledgerDraft=[{name:'',amount:'',tripId:''}],ledgerSaved=true;
+function ledgerDraftChanged(){ledgerSaved=false;saveButtonState('ledgerSave','pending','บันทึกค่าทางด่วน');$('ledgerStatus').textContent='';$('ledgerDraftTotal').textContent='ยอดรอบนี้ '+money(ledgerDraft.reduce((t,x)=>t+clamp(x.amount),0))}
+function renderLedgerDraft(){const target=$('ledgerDraftRows');target.replaceChildren();ledgerDraft.forEach((item,i)=>{const row=document.createElement('div');row.className='ledgerEntry';const name=document.createElement('input');name.type='text';name.placeholder='ชื่อด่านหรืออื่น ๆ (ไม่บังคับ)';name.value=item.name||'';name.setAttribute('aria-label','ชื่อด่านหรืออื่น ๆ รายการที่ '+(i+1));name.addEventListener('input',()=>{item.name=name.value;ledgerDraftChanged()});const amount=document.createElement('input');amount.type='number';amount.step='0.01';amount.min='0';amount.inputMode='decimal';amount.placeholder='จำนวนเงิน';amount.value=item.amount;amount.setAttribute('aria-label','จำนวนเงินใบที่ '+(i+1));amount.addEventListener('input',()=>{item.amount=amount.value;ledgerDraftChanged()});const del=document.createElement('button');del.type='button';del.textContent='×';del.setAttribute('aria-label','ลบใบที่ '+(i+1));del.addEventListener('click',()=>{ledgerDraft.splice(i,1);if(!ledgerDraft.length)ledgerDraft.push({name:'',amount:'',tripId:''});renderLedgerDraft();ledgerDraftChanged()});const picker=makeTripPicker($('ledgerDate').value,item.tripId||'',v=>{item.tripId=v;ledgerDraftChanged()});picker.className='ledgerTripPicker';row.append(name,amount,del,picker);target.append(row)});$('ledgerDraftTotal').textContent='ยอดรอบนี้ '+money(ledgerDraft.reduce((t,x)=>t+clamp(x.amount),0))}
+function persistLedger(){try{proStorage.setItem(ledgerKey,JSON.stringify(ledgerEntries));return true}catch(e){$('ledgerStatus').textContent='บันทึกไม่สำเร็จ พื้นที่จัดเก็บเต็ม';return false}}
+function renderLedgerHistory(){const el=$('ledgerDaySummary');if(!el)return;const date=$('ledgerDate').value;const day=ledgerEntries.filter(x=>x.date===date);el.textContent=day.length?'วันที่ '+date+' บันทึกแล้ว '+day.length+' ใบ รวม '+money(datedToll(date))+' · แสดงยอดรวมวันเดียวในตารางเที่ยววิ่งด้านล่าง':'ยังไม่มีรายการค่าทางด่วนวันที่เลือก'}
+function deleteLedgerDate(date){const day=ledgerEntries.filter(x=>x.date===date);if(!day.length)return;if(!confirm('ลบค่าทางด่วนย้อนหลัง '+day.length+' ใบ ของวันที่ '+date+' รวม '+money(datedToll(date))+' ?'))return;const prev=ledgerEntries;ledgerEntries=ledgerEntries.filter(x=>x.date!==date);if(!persistLedger()){ledgerEntries=prev;return}renderLedgerHistory();renderMonth();$('ledgerStatus').textContent='ลบค่าทางด่วนวันที่ '+date+' แล้ว'}
+
+{const d=new Date();$('ledgerDate').value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+$('ledgerDate').addEventListener('input',()=>{ledgerDraft=ledgerDraft.map(x=>({...x,tripId:''}));renderLedgerDraft();ledgerDraftChanged();renderLedgerHistory()});
+$('ledgerAdd').addEventListener('click',()=>{ledgerDraft.push({name:'',amount:'',tripId:''});renderLedgerDraft();ledgerDraftChanged()});
+$('ledgerSave').addEventListener('click',()=>{const date=$('ledgerDate').value,valid=ledgerDraft.filter(x=>String(x.amount).trim()!=='');if(!/^\d{4}-\d{2}-\d{2}$/.test(date)){$('ledgerStatus').textContent='กรุณาเลือกวันที่';return}if(!valid.length||valid.some(x=>!Number.isFinite(Number(x.amount))||Number(x.amount)<=0)){$('ledgerStatus').textContent='กรุณากรอกจำนวนเงินแต่ละใบให้มากกว่า 0';return}const added=valid.map(x=>({date,name:x.name.trim(),amount:Number(Number(x.amount).toFixed(2)),tripId:String(x.tripId||'')}));const prev=ledgerEntries;ledgerEntries=[...ledgerEntries,...added];if(!persistLedger()){ledgerEntries=prev;return}ledgerDraft=[{name:'',amount:'',tripId:''}];renderLedgerDraft();ledgerSaved=true;saveButtonState('ledgerSave','saved');$('ledgerStatus').textContent='บันทึก '+added.length+' ใบ รวม '+money(added.reduce((a,x)=>a+x.amount,0))+' ในวันที่ '+date+' แล้ว';$('month').value=date.slice(0,7);renderLedgerHistory();renderMonth()});
+try{let stored=JSON.parse(proStorage.getItem(key)||'[]'); if(Array.isArray(stored))entries=stored}catch(e){}
+try{const saved=JSON.parse(proStorage.getItem(fuelKey)||'[]');if(Array.isArray(saved))fuelEntries=saved.filter(x=>x&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&Number(x.amount)>0&&Number(x.price)>0).map((x,i)=>({id:String(x.id||'f-'+i),date:x.date,amount:Number(x.amount),price:Number(x.price)}))}catch(e){}
+// One-time copy of legacy actual refills stored inside trips; keep the original trip data untouched.
+const migrationKey=key+'-fuel-migration-v1';
+if(proStorage.getItem(migrationKey)!=='done'){
+ const old=entries.map((raw,i)=>({x:normalized(raw),i})).filter(o=>o.x.oilAmount>0&&o.x.price>0).map(o=>({id:'legacy-'+(o.x.tripId||o.i),date:o.x.date,amount:o.x.oilAmount,price:o.x.price}));
+ const known=new Set(fuelEntries.map(o=>o.id));const add=old.filter(o=>!known.has(o.id));
+ if(add.length){fuelEntries.push(...add);if(!persistFuel())fuelEntries=fuelEntries.filter(o=>!add.includes(o))}
+ if(!add.length||fuelEntries.some(o=>add.includes(o)))try{proStorage.setItem(migrationKey,'done')}catch(e){}
+}
+{const d=new Date();$('fuelDate').value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+if(entries.some(x=>!x.tripId)){entries.forEach(x=>{if(!x.tripId)x.tripId=newTripId()});try{proStorage.setItem(key,JSON.stringify(entries))}catch(e){}}
+renderLedgerDraft();renderLedgerHistory();
+// ประวัติข้อความสำหรับทั้งสามช่อง เก็บแยกจากข้อมูลเที่ยววิ่ง เพื่อรักษาข้อมูลเดิม
+const suggestionFields=['client','pickup','dropoff'];
+const suggestionKey=key+'-suggestions-v1'; // ใช้คีย์เก่าต่อสำหรับการอัปเดต
+const removedSuggestionKey=key+'-suggestions-removed-v1';
+let suggestionHistory={client:[],pickup:[],dropoff:[]};
+let removedSuggestions={client:[],pickup:[],dropoff:[]};
+const normalizeSuggestion=s=>String(s||'').trim();
+const sameSuggestion=(a,b)=>normalizeSuggestion(a).toLocaleLowerCase('th')===normalizeSuggestion(b).toLocaleLowerCase('th');
+try {const saved=JSON.parse(proStorage.getItem(suggestionKey)||'{}');for(const id of suggestionFields){if(Array.isArray(saved[id]))suggestionHistory[id]=saved[id].filter(v=>typeof v==='string').slice(0,150)}}catch(e){}
+try {const saved=JSON.parse(proStorage.getItem(removedSuggestionKey)||'{}');for(const id of suggestionFields){if(Array.isArray(saved[id]))removedSuggestions[id]=saved[id].filter(v=>typeof v==='string')}}catch(e){}
+function isRemoved(id,v){return removedSuggestions[id].some(old=>sameSuggestion(old,v))}
+function rememberSuggestions(){
+ for(const raw of entries){for(const id of suggestionFields){const v=normalizeSuggestion(raw[id]);if(v&&!isRemoved(id,v)&&!suggestionHistory[id].some(old=>sameSuggestion(old,v)))suggestionHistory[id].push(v)}}
+ for(const id of suggestionFields){
+  const unique=[];
+  for(const raw of suggestionHistory[id]){const v=normalizeSuggestion(raw);if(v&&!isRemoved(id,v)&&!unique.some(old=>sameSuggestion(old,v)))unique.push(v)}
+  suggestionHistory[id]=unique.slice(-150);
+ }
+ try{proStorage.setItem(suggestionKey,JSON.stringify(suggestionHistory))}catch(e){}
+}
+function removeSuggestion(id,value){
+ const fieldNames={client:'ผู้ว่าจ้าง',pickup:'สถานที่รับ',dropoff:'สถานที่ส่ง'};
+ if(!window.confirm('ยืนยันลบชื่อ “'+value+'” ออกจากรายการแนะนำ'+fieldNames[id]+'?\n\nข้อมูลเที่ยววิ่งเดิมจะไม่ถูกลบ'))return;
+ if(!isRemoved(id,value))removedSuggestions[id].push(value);
+ suggestionHistory[id]=suggestionHistory[id].filter(v=>!sameSuggestion(v,value));
+ try{proStorage.setItem(removedSuggestionKey,JSON.stringify(removedSuggestions));proStorage.setItem(suggestionKey,JSON.stringify(suggestionHistory))}catch(e){setMessage('ไม่สามารถบันทึกการลบชื่อได้ โปรดตรวจสอบพื้นที่จัดเก็บ',true);return}
+ displaySuggestions(id);
+ setMessage('ลบ “'+value+'” ออกจากรายการแนะนำ'+fieldNames[id]+'แล้ว (เที่ยววิ่งเก่ายังอยู่)');
+}
+function hideSuggestions(except){for(const id of suggestionFields)if(id!==except){$('suggest-'+id).hidden=true;$(id).setAttribute('aria-expanded','false')}}
+function displaySuggestions(id){
+ hideSuggestions(id);const input=$(id),list=$('suggest-'+id),query=input.value.trim().toLocaleLowerCase();list.replaceChildren();
+ const values=suggestionHistory[id].filter(v=>!isRemoved(id,v)&&v.toLocaleLowerCase().includes(query)).sort((a,b)=>{
+  const ap=a.toLocaleLowerCase().startsWith(query)?0:1,bp=b.toLocaleLowerCase().startsWith(query)?0:1;return ap-bp||a.localeCompare(b,'th');
+ }).slice(0,12);
+ for(const value of values){
+  const row=document.createElement('span');row.className='suggest-row';row.setAttribute('role','presentation');
+  const opt=document.createElement('button');opt.type='button';opt.className='suggest-option';opt.setAttribute('role','option');opt.textContent=value;
+  opt.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')e.preventDefault()});
+  opt.addEventListener('click',()=>{input.value=value;list.hidden=true;input.setAttribute('aria-expanded','false');input.focus();list.hidden=true;input.setAttribute('aria-expanded','false')});
+  const del=document.createElement('button');del.type='button';del.className='suggest-delete';del.textContent='×';del.setAttribute('aria-label','ลบชื่อ '+value+' จากรายการแนะนำ');del.title='ลบชื่อจากรายการแนะนำ';
+  del.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')e.preventDefault()});
+  del.addEventListener('click',()=>removeSuggestion(id,value));
+  row.append(opt,del);list.append(row);
+ }
+ list.hidden=values.length===0;input.setAttribute('aria-expanded',String(values.length>0));
+}
+for(const id of suggestionFields){
+ $(id).addEventListener('focus',()=>displaySuggestions(id));
+ $(id).addEventListener('input',()=>displaySuggestions(id));
+ $(id).addEventListener('keydown',e=>{if(e.key==='Escape'){hideSuggestions();$(id).blur()}});
+ $(id).addEventListener('blur',()=>{ /* ปิดโดยคลิกนอกกล่องเท่านั้น เพื่อให้ลากเลื่อนบน iPhone ได้ */ });
+}
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.suggest-wrap'))hideSuggestions()});
+rememberSuggestions();
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+$('date').value=today();$('month').value=today().slice(0,7);
+// Pick the most recently recorded odometer end at or before the selected date.
+// Use the entry order to break ties when there are several trips on one date.
+function previousOdometer(date){
+ const prior=entries.map((x,i)=>({x:normalized(x),i})).filter(o=>o.i!==editingIndex&&o.x.date<=date&&o.x.endKm>0);
+ prior.sort((a,b)=>b.x.date.localeCompare(a.x.date)||b.i-a.i);
+ return prior.length?prior[0].x.endKm:null;
+}
+function calculateEndOdometer(){
+ const start=$('startKm').value.trim(),distance=$('runKm').value.trim();
+ if(start!==''&&Number(start)>0&&distance!==''&&Number(distance)>=0){
+  $('endKm').value=String(Math.round((Number(start)+Number(distance))*1000)/1000);
+ }else{$('endKm').value='';}
+}
+function autofillStartOdometer(){
+ if(editingIndex!==null)return;
+ const km=previousOdometer(val('date'));
+ $('startKm').value=km===null?'':String(km);
+ calculateEndOdometer();calc();
+ const hint=$('odometerHint');
+ hint.textContent=km===null?'ไม่มีเลขไมล์จบงานก่อนวันที่เลือก กรุณากรอกเลขไมล์เริ่มงานเอง แล้วกรอกระยะทางที่วิ่งได้':
+  'ใช้เลขไมล์จบจากเที่ยวล่าสุดก่อนหรือในวันที่เลือก: '+short(km)+' km · สามารถแก้เลขไมล์เริ่มงานได้เอง';
+}
+$('date').addEventListener('change',autofillStartOdometer);
+$('startKm').addEventListener('input',()=>{calculateEndOdometer();calc()});
+$('runKm').addEventListener('input',()=>{calculateEndOdometer();calc()});
+function calc(){const hasKm=val('startKm')!==''&&val('endKm')!=='';const km=number(val('endKm'))-number(val('startKm'));const valid=hasKm&&number(val('startKm'))>0&&number(val('endKm'))>0&&km>=0;const fare=clamp(val('fare')),ded=fare*clamp(val('percent'))/100,toll=clamp(val('toll'));const estimate=estimatedFuel({date:val('date'),vehicle:val('vehicle'),startKm:number(val('startKm')),endKm:number(val('endKm'))});$('distancePreview').textContent='ระยะทาง: '+(valid?short(km):'0')+' km';const fuel=valid?estimate.oil:0;$('fuelEstimatePreview').textContent=(valid?short(estimate.liters)+' ลิตร · '+money(fuel):'กรอกเลขไมล์เพื่อประมาณการ')+' · เรท '+estimate.rate+' กม./ลิตร · ราคา '+f(estimate.src.price)+' บาท/ลิตร'+(estimate.src.fallback?' (ราคาสำรอง)': ' (เติมวันที่ '+estimate.src.date+')');$('tripPreview').textContent='ผลคำนวณเที่ยวนี้: ระยะทาง '+(valid?short(km):'—')+' km · น้ำมันประมาณการ '+money(fuel)+' · ค่าขนส่งหลังหัก '+money(fare-ded)+' · คงเหลือโดยประมาณ '+money(fare-ded-fuel-toll);return {valid,km,oil:fuel,ded}}
+
+function setMessage(t,error=false){$('status').textContent=t;$('status').className='status'+(error?' error':'')}
+function persist(){try{proStorage.setItem(key,JSON.stringify(entries));rememberSuggestions();return true}catch(e){setMessage('บันทึกข้อมูลในเครื่องไม่สำเร็จ กรุณาสำรองเป็นไฟล์ JSON',true);return false}}
+// Display-only monthly numbering; keep original indices and trip IDs for edits and receipts.
+function monthlyTripNumber(index){const date=String(entries[index]?.date||'');if(!date)return 0;return entries.reduce((n,x,i)=>n+(String(x.date||'').slice(0,7)===date.slice(0,7)&&(x.date<date||(x.date===date&&i<=index))?1:0),0)}
+function editingUI(){const active=editingIndex!==null;$('editBanner').hidden=!active;$('cancelEdit').hidden=!active;tripSaveState('default');$('editNum').textContent=active?String(monthlyTripNumber(editingIndex)):''}
+function resetInputs(date=today()){setTollMode(false);$('toll').value='';for(const id of ids)if(id!=='date'&&id!=='vehicle')$(id).value='';$('runKm').value='';$('percent').value='13';$('date').value=date;autofillStartOdometer();calc()}
+function cancelEditing(message){editingIndex=null;editingUI();resetInputs();if(message)setMessage(message)}
+function beginEditing(i){const x=normalized(entries[i]);editingIndex=i;setTollMode(false);$('toll').value=tollCost(x);for(const id of ids)$(id).value=x[id]??'';$('runKm').value=x.startKm>0&&x.endKm>=x.startKm?String(Math.round((x.endKm-x.startKm)*1000)/1000):'';if(x.tollItems?.length){tollDetails=x.tollItems.map(t=>({name:t.name,amount:String(t.amount)}));tollDetailMode=false;}$('month').value=x.date.slice(0,7);editingUI();calc();renderMonth();$('editBanner').scrollIntoView({behavior:'smooth',block:'center'});setMessage('กำลังแก้ไขเที่ยววิ่งลำดับ '+(i+1)+' กรุณากดบันทึกการแก้ไขเมื่อเสร็จ')}
+function createCell(tr, value, cls){const td=document.createElement('td');td.textContent=String(value??'');if(cls)td.className=cls;tr.append(td);return td}
+function normalized(x){const y={tripId:String(x.tripId||''),date:String(x.date||''),vehicle:String(x.vehicle||'6 ล้อ'),client:String(x.client||''),pickup:String(x.pickup||''),dropoff:String(x.dropoff||''),note:String(x.note||'')};for(const k of numeric){y[k]=clamp(x[k])}y.price=clamp(x.price);y.oilAmount=Object.prototype.hasOwnProperty.call(x,'oilAmount')?clamp(x.oilAmount):Object.prototype.hasOwnProperty.call(x,'oilTotal')?clamp(x.oilTotal):clamp(x.liters)*clamp(x.price);y.liters=y.price>0?y.oilAmount/y.price:0;y.percent=Math.min(100,y.percent);y.other=clamp(x.other);y.tollItems=Array.isArray(x.tollItems)?x.tollItems.filter(t=>t&&typeof t==='object').map(t=>({name:String(t.name||''),amount:clamp(t.amount)})):[];return y}
+function metrics(x){const e=estimatedFuel(x),distance=e.distance,oil=e.oil,ded=x.fare*x.percent/100;return {distance,oil,liters:e.liters,ded,netFare:x.fare-ded,balance:x.fare-ded-oil-x.toll-x.other}}
+let currentDay='';
+function makeDayCell(tr,text){const td=document.createElement('td');td.textContent=String(text);tr.append(td);return td}
+function dayTollRecords(date){const rec=ledgerEntries.filter(x=>x.date===date).map((x,i)=>({label:(x.name||'ไม่ระบุชื่อด่าน')+' ('+(tripForReceipt(x)?'งานที่ '+(tripsForDate(date).findIndex(o=>o.x.tripId===tripForReceipt(x).x.tripId)+1):'ยังไม่มีเที่ยววิ่ง')+')',amount:clamp(x.amount),origin:'ledger',index:ledgerEntries.indexOf(x)}));
+ entries.filter(x=>x.date===date).forEach((raw,i)=>{const x=normalized(raw);if(x.tollItems.length){let totalDetail=0;x.tollItems.forEach(t=>{if(t.amount>0){rec.push({label:(t.name||'ไม่ระบุชื่อด่าน')+' (เที่ยว '+(i+1)+')',amount:t.amount,origin:'trip'});totalDetail+=t.amount}});const remaining=Math.max(0,tollCost(x)-totalDetail);if(remaining>0.001)rec.push({label:'ค่าทางด่วนอื่น ๆ ในเที่ยว '+(i+1),amount:remaining,origin:'trip'});}else if(tollCost(x)>0)rec.push({label:'ค่าทางด่วนในเที่ยว '+(i+1)+' (ไม่ได้แยกด่าน)',amount:tollCost(x),origin:'trip'});});
+ return rec;}
+function openDayReport(date){currentDay=date;const day=entries.map(normalized).filter(x=>x.date===date),records=dayTollRecords(date);$('dayHeading').textContent='รายงานการขนส่งประจำวัน '+date.split('-').reverse().join('/');$('dayMeta').textContent='เที่ยววิ่ง '+day.length+' เที่ยว · รายการค่าทางด่วน '+records.length+' รายการ';
+ const tb=$('dayTrips');tb.replaceChildren();if(!day.length){const row=document.createElement('tr');const c=makeDayCell(row,'ไม่มีเที่ยววิ่งที่บันทึกในวันนี้');c.colSpan=8;tb.append(row)}
+ const dailyExpenses=day.reduce((sum,x)=>sum+tollCost(x),0)+datedToll(date);
+ day.forEach((x,i)=>{const m=metrics(x),r=document.createElement('tr');[i+1,x.vehicle+' / '+(x.client||'—'),(x.pickup||'—')+' → '+(x.dropoff||'—'),short(m.distance),f(x.fare),f(m.ded),f(m.oil),f(expenseForTrip(x))].forEach(v=>makeDayCell(r,v));tb.append(r)});
+ const tt=$('dayTolls');tt.replaceChildren();if(!records.length){const r=document.createElement('tr'),c=makeDayCell(r,'ไม่มีรายการค่าทางด่วน');c.colSpan=4;tt.append(r)}
+ records.forEach((x,i)=>{const r=document.createElement('tr');[i+1,x.label,f(x.amount)].forEach(v=>makeDayCell(r,v));const act=document.createElement('td');act.className='dayEditCol';if(x.origin==='ledger'){const edit=document.createElement('button');edit.type='button';edit.textContent='แก้ไข';edit.className='compactbtn secondary dayReceiptEdit';edit.addEventListener('click',()=>{const old=ledgerEntries[x.index],name=prompt('ชื่อด่าน (เว้นว่างได้)',old.name||'');if(name===null)return;const amount=prompt('จำนวนเงิน (บาท)',String(old.amount));if(amount===null)return;const n=Number(amount);if(!Number.isFinite(n)||n<=0){alert('กรุณากรอกจำนวนเงินมากกว่า 0');return}const choices=optionsForDay(date,old.tripId||'');const choiceMessage=choices.map((o,i)=>i+': '+o.label).join('\n');const chosen=prompt('เลือกเที่ยววิ่ง (กรอกหมายเลข)\n'+choiceMessage,String(Math.max(0,choices.findIndex(o=>o.value===(old.tripId||'')))));if(chosen===null)return;const choiceNumber=Number(chosen);if(!Number.isInteger(choiceNumber)||choiceNumber<0||choiceNumber>=choices.length){alert('กรุณาเลือกหมายเลขเที่ยววิ่งให้ถูกต้อง');return}const previous={...old};ledgerEntries[x.index]={...old,name:name.trim(),amount:Math.round(n*100)/100,tripId:choices[choiceNumber].value};if(!persistLedger()){ledgerEntries[x.index]=previous;return}renderLedgerHistory();renderMonth();openDayReport(date)});const del=document.createElement('button');del.type='button';del.className='compactbtn danger dayReceiptEdit';del.textContent='ลบ';del.addEventListener('click',()=>{if(!confirm('ลบรายการ '+x.label+' '+money(x.amount)+' ?'))return;const previous=ledgerEntries[x.index];ledgerEntries.splice(x.index,1);if(!persistLedger()){ledgerEntries.splice(x.index,0,previous);return}renderLedgerHistory();renderMonth();openDayReport(date)});act.append(edit,del)}else{act.textContent='แก้ไขจากเที่ยววิ่ง'}r.append(act);tt.append(r)});
+ const fare=day.reduce((a,x)=>a+x.fare,0),ded=day.reduce((a,x)=>a+metrics(x).ded,0),fuel=day.reduce((a,x)=>a+metrics(x).oil,0),toll=day.reduce((a,x)=>a+tollCost(x),0)+datedToll(date),balance=fare-ded-fuel-toll;const pairs=[['ค่าขนส่งรวม',fare],['หักเปอร์เซ็นต์',-ded],['ค่าขนส่งสุทธิ',fare-ded],['ค่าน้ำมันประมาณการ',-fuel],['ค่าทางด่วนทั้งหมด',-toll],['เงินคงเหลือ',balance]];const target=$('dayTotals');target.replaceChildren();pairs.forEach(([label,value],i)=>{const div=document.createElement('div');if(i===pairs.length-1)div.className='dayFinal';const l=document.createElement('span');l.textContent=label;const v=document.createElement('strong');v.textContent=(value<0?'−':'')+money(Math.abs(value));div.append(l,v);target.append(div)});$('dayOverlay').hidden=false;document.body.style.overflow='hidden';$('dayClose').focus();}
+function closeDayReport(){$('dayOverlay').hidden=true;document.body.style.overflow='';document.body.classList.remove('day-print-mode')}
+$('dayClose').addEventListener('click',closeDayReport);$('dayOverlay').addEventListener('click',e=>{if(e.target===$('dayOverlay'))closeDayReport()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dayOverlay').hidden)closeDayReport()});
+$('dayPrint').addEventListener('click',()=>{document.body.classList.add('day-print-mode');window.print()});window.addEventListener('afterprint',()=>document.body.classList.remove('day-print-mode'));
+const historyMonthFormat=new Intl.DateTimeFormat('th-TH-u-ca-buddhist',{month:'long',year:'numeric',timeZone:'UTC'});
+function renderHistory(month,trips){
+ const currentMonth=today().slice(0,7);
+ const months=new Set([currentMonth,month]);
+ for(const records of [entries,ledgerEntries,fuelEntries]){
+  for(const record of records){
+   const recordMonth=String(record.date||'').slice(0,7);
+   if(/^\d{4}-(0[1-9]|1[0-2])$/.test(recordMonth))months.add(recordMonth);
+  }
+ }
+ const options=[...months].sort().reverse().map(value=>{
+  const label=historyMonthFormat.format(new Date(value+'-01T00:00:00Z'));
+  return new Option(label+(value===currentMonth?' (เดือนนี้)':''),value);
+ });
+ $('historyMonth').replaceChildren(...options);
+ $('historyMonth').value=month;
+ $('historyCount').textContent=trips.length+' เที่ยว';
+
+ const tbody=$('rows');
+ const ledgerDates=[...new Set(ledgerEntries.filter(x=>x.date.slice(0,7)===month).map(x=>x.date))].sort();
+ const lastTripRows=new Map();
+ tbody.replaceChildren();
+ if(!trips.length&&!ledgerDates.length){
+  const tr=document.createElement('tr'),td=createCell(tr,'ยังไม่มีรายการในเดือนที่เลือก');
+  td.colSpan=14;
+  td.className='empty';
+  tbody.append(tr);
+ }
+ trips.forEach(({x,index:i},monthIndex)=>{const m=metrics(x),tr=document.createElement('tr');if(editingIndex===i)tr.className='rowediting';const cols=[monthIndex+1,x.date,x.vehicle,x.client,x.pickup,x.dropoff,short(m.distance),short(m.liters),f(m.oil),f(x.fare),short(x.percent)+'%',f(expenseForTrip(x)),x.note];cols.forEach((value,j)=>createCell(tr,value,j===12?'note':''));const cell=document.createElement('td');cell.className='trip-actions';const edit=document.createElement('button');edit.type='button';edit.className='compactbtn editbtn';edit.textContent='แก้ไข';edit.addEventListener('click',()=>beginEditing(i));cell.append(edit);const b=document.createElement('button');b.type='button';b.className='danger compactbtn';b.textContent='ลบ';b.addEventListener('click',()=>{if(!confirm('ยืนยันลบเที่ยววิ่งลำดับ '+monthlyTripNumber(i)+'?'))return;entries.splice(i,1);if(editingIndex===i){editingIndex=null;editingUI();resetInputs()}else if(editingIndex!==null&&editingIndex>i){editingIndex--;editingUI()}persist();renderMonth();setMessage('ลบรายการแล้ว')});cell.append(b);tr.append(cell);tbody.append(tr);lastTripRows.set(x.date,tr)});
+const allDates=new Set([...lastTripRows.keys(),...ledgerDates]);
+for(const date of allDates){
+ const last=lastTripRows.get(date);
+ if(last){const actions=last.lastElementChild;const detail=document.createElement('button');detail.type='button';detail.className='compactbtn day-action';detail.textContent='ดูรายละเอียด '+date.slice(8,10)+'/'+date.slice(5,7);detail.addEventListener('click',()=>openDayReport(date));actions.prepend(detail)}
+ else { // Date has toll receipts but no trip: retain a way to access/edit the receipts.
+  const tr=document.createElement('tr');tr.className='ledger-only-access';
+  const td=createCell(tr,'ค่าทางด่วน '+date+' (ไม่มีเที่ยววิ่ง)');td.colSpan=13;
+  const actions=document.createElement('td');actions.className='trip-actions';const detail=document.createElement('button');detail.type='button';detail.className='compactbtn day-action';detail.textContent='ดูรายละเอียด '+date.slice(8,10)+'/'+date.slice(5,7);detail.addEventListener('click',()=>openDayReport(date));actions.append(detail);tr.append(actions);
+  const next=[...tbody.children].find(r=>/^\d{4}-\d{2}-\d{2}$/.test(r.children[1]?.textContent||'')&&r.children[1].textContent>date);
+  if(next)tbody.insertBefore(tr,next);else tbody.append(tr);
+ }
+}
+}
+function monthlyOdometer(monthly){
+ // Missing odometer fields are saved/displayed as 0 but excluded from monthly boundaries.
+ if(!monthly.length)return {valid:false,label:'0 km',start:null,end:null};
+ const starts=monthly.filter(x=>Number.isFinite(x.startKm)&&x.startKm>0);
+ const ends=monthly.filter(x=>Number.isFinite(x.endKm)&&x.endKm>0);
+ if(!starts.length||!ends.length)return {valid:false,label:'0 km',start:starts.length?starts[0].startKm:null,end:ends.length?ends[ends.length-1].endKm:null};
+ const start=starts[0].startKm,end=ends[ends.length-1].endKm;
+ if(end<start)return {valid:false,label:'ตรวจสอบเลขไมล์',start,end};
+ return {valid:true,label:short(end-start)+' km',distance:end-start,start,end};
+}
+// V1.21: search reads existing trips only; monthly reports and storage are untouched.
+const tripSearchFields=['client','pickup','dropoff','vehicle','note'];
+function searchFold(value){return String(value??'').normalize('NFC').toLocaleLowerCase('th-TH');}
+function searchHighlight(el,value,terms){
+ const original=String(value??'').normalize('NFC'),folded=searchFold(original);let pos=0;
+ while(pos<original.length){let best=-1,len=0;for(const term of terms){const at=folded.indexOf(term,pos);if(at>=0&&(best<0||at<best||(at===best&&term.length>len))){best=at;len=term.length;}}
+ if(best<0){el.append(document.createTextNode(original.slice(pos)));break;}if(best>pos)el.append(document.createTextNode(original.slice(pos,best)));const mark=document.createElement('mark');mark.textContent=original.slice(best,best+len);el.append(mark);pos=best+len;}
+}
+function renderTripSearch(){
+ const query=searchFold(val('tripSearchQuery')).trim(),terms=query.split(/\s+/).filter(Boolean),scope=val('tripSearchScope'),field=val('tripSearchField'),month=val('month'),result=$('tripSearchResults'),body=$('tripSearchRows');
+ body.replaceChildren();result.hidden=!terms.length;$('tripSearchPrint').disabled=true;
+ if(!terms.length){$('tripSearchCount').textContent='';$('tripSearchFare').textContent='';return;}
+ const fields=field==='all'?tripSearchFields:[field];
+ const matches=entries.map((raw,index)=>({x:normalized(raw),index})).filter(({x})=>(scope!=='month'||x.date.slice(0,7)===month)&&terms.every(t=>fields.some(k=>searchFold(x[k]).includes(t)))).sort((a,b)=>b.x.date.localeCompare(a.x.date)||b.index-a.index);
+ $('tripSearchMeta').textContent='คำค้น: '+val('tripSearchQuery').trim()+' · '+(scope==='month'?'เดือน '+month:'ทุกเดือนที่บันทึก')+' · '+$('tripSearchField').selectedOptions[0].textContent;
+ $('tripSearchCount').textContent='พบ '+matches.length+' เที่ยว';$('tripSearchFare').textContent='ค่าขนส่งเต็มรวม '+money(matches.reduce((sum,{x})=>sum+x.fare,0));
+ if(!matches.length){const tr=document.createElement('tr');const td=createCell(tr,'ไม่พบงานที่ตรงกับคำค้น','empty');td.colSpan=9;body.append(tr);return;}
+ matches.forEach(({x},i)=>{const tr=document.createElement('tr'),m=metrics(x);createCell(tr,i+1);createCell(tr,x.date.split('-').reverse().join('/'));
+ for(const k of ['vehicle','client','pickup','dropoff']){const td=createCell(tr,'');searchHighlight(td,x[k]||'—',fields.includes(k)?terms:[]);}
+ createCell(tr,short(m.distance));createCell(tr,f(m.liters));createCell(tr,f(x.fare));body.append(tr);});
+ $('tripSearchPrint').disabled=false;
+}
+$('tripSearchPrint').addEventListener('click',()=>{if($('tripSearchPrint').disabled)return;document.body.classList.add('trip-search-print');const style=document.createElement('style');style.id='searchPrintPageOverride';style.textContent='@page {size:A4 portrait;margin:10mm}';document.head.append(style);try{window.print()}catch(e){endSearchPrint();}});
+function endSearchPrint(){document.body.classList.remove('trip-search-print');$('searchPrintPageOverride')?.remove();}
+window.addEventListener('afterprint',endSearchPrint);
+$('tripSearchQuery').addEventListener('input',renderTripSearch);$('tripSearchField').addEventListener('change',renderTripSearch);$('tripSearchScope').addEventListener('change',renderTripSearch);$('tripSearchClear').addEventListener('click',()=>{$('tripSearchQuery').value='';renderTripSearch();$('tripSearchQuery').focus();});
+
+function closeTripSearch(){ endSearchPrint(); $('tripSearchOverlay').hidden=true;document.body.style.overflow='';$('navTripQuery').value=$('tripSearchQuery').value; }
+$('navTripSearch').addEventListener('submit',e=>{e.preventDefault();$('tripSearchQuery').value=$('navTripQuery').value;$('tripSearchScope').value='all';$('tripSearchField').value='all';$('tripSearchOverlay').hidden=false;document.body.style.overflow='hidden';$('tripSearchOverlay').scrollTop=0;renderTripSearch();if(!$('tripSearchQuery').value.trim())$('tripSearchQuery').focus();});
+$('tripSearchClose').addEventListener('click',closeTripSearch);$('tripSearchOverlay').addEventListener('click',e=>{if(e.target===$('tripSearchOverlay'))closeTripSearch()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('tripSearchOverlay').hidden)closeTripSearch()});
+function renderMonth(){
+ const month=val('month')||today().slice(0,7);
+ $('month').value=month;
+ const trips=entries.map((raw,index)=>({x:normalized(raw),index})).filter(o=>o.x.date.slice(0,7)===month).sort((a,b)=>a.x.date.localeCompare(b.x.date)||a.index-b.index);
+ renderHistory(month,trips);
+ renderTripSearch();
+ const monthly=trips.sort((a,b)=>a.x.date.localeCompare(b.x.date)||a.index-b.index).map(o=>o.x);
+ const sum=k=>monthly.reduce((total,x)=>total+k(x),0);
+ const estimates=monthly.map(metrics);
+ const tollLedger=ledgerMonth(month);
+ $('grandLiters').textContent=short(estimates.reduce((total,m)=>total+m.liters,0))+' ลิตร';
+ $('grandFuel').textContent=money(estimates.reduce((total,m)=>total+m.oil,0));
+ $('grandDeduction').textContent=money(estimates.reduce((total,m)=>total+m.ded,0));
+ $('grandBalance').textContent=money(estimates.reduce((total,m)=>total+m.balance,0)-tollLedger);
+ const odo=monthlyOdometer(monthly);
+ const realFuel=monthFuel(month),liters=realFuel.reduce((a,x)=>a+x.amount/x.price,0),oil=realFuel.reduce((a,x)=>a+x.amount,0),fare=sum(x=>x.fare),ded=sum(x=>metrics(x).ded),toll=sum(x=>tollCost(x))+tollLedger,net=fare-ded;
+ $('mTrips').textContent=monthly.length+' เที่ยว';$('mDistance').textContent=odo.label;$('grandDistance').textContent=odo.label;
+ $('mLiters').textContent=short(liters)+' ลิตร';$('mFuel').textContent=money(oil);$('mFuelRatio').textContent=net>0?f(oil/net*100)+'%':'—';$('mEfficiency').textContent=odo.valid&&odo.distance>0&&liters>0?f(odo.distance/liters)+' กม./ลิตร':'— กม./ลิตร';$('mFare').textContent=money(fare);$('mDeduct').textContent='−'+money(ded);$('mNetFare').textContent=money(net);$('mFuelExpense').textContent='−'+money(oil);$('mToll').textContent='−'+money(toll);$('mExpenses').textContent=money(oil+toll);$('mBalance').textContent=money(net-oil-toll);
+ $('mStart').textContent=odo.start===null?'—':short(odo.start)+' km';$('mEnd').textContent=odo.end===null?'—':short(odo.end)+' km';$('mOdo').textContent=odo.label;
+}
+
+for(const id of ids)if(id!=='date'&&id!=='startKm'&&id!=='endKm')$(id).addEventListener('input',calc);$('month').addEventListener('input',renderMonth);
+$('historyMonth').addEventListener('change',()=>{
+ $('month').value=$('historyMonth').value;
+ renderMonth();
+});
+$('cancelEdit').addEventListener('click',()=>{cancelEditing('ยกเลิกการแก้ไขแล้ว ข้อมูลที่บันทึกไว้ยังเหมือนเดิม');renderMonth()});
+$('demo').addEventListener('click',()=>{const v={date:'2026-11-13',vehicle:'6 ล้อพ่วง',client:'ตัวอย่างงาน',pickup:'บ้าน',dropoff:'SMS',startKm:385000,endKm:385500,runKm:500,fare:11800,percent:13,note:'ทดลองระบบ'};for(const [id,x]of Object.entries(v))$(id).value=x;calculateEndOdometer();$('month').value='2026-11';renderMonth();calc();setMessage('กรอกข้อมูลตัวอย่างแล้ว กดบันทึกเพิ่มแถวเพื่อทดลอง')});
+$('clear').addEventListener('click',()=>{resetInputs();setMessage(editingIndex===null?'ล้างช่องกรอกแล้ว':'ล้างช่องกรอกแล้ว ยังอยู่ในโหมดแก้ไข กดยกเลิกการแก้ไขหากไม่ต้องการบันทึก')});
+$('save').addEventListener('click',()=>{calculateEndOdometer();const c=calc();if((val('startKm')!==''&&val('runKm')==='')||(val('startKm')===''&&val('runKm')!=='')){setMessage('กรุณากรอกเลขไมล์เริ่มงานและระยะทางที่วิ่งได้ให้ครบทั้งสองช่อง หรือเว้นว่างทั้งคู่',true);return}if(!val('date')||!val('pickup').trim()||!val('dropoff').trim()){setMessage('กรุณากรอกวันที่ และสถานที่รับ–ส่งให้ครบ',true);return}if(val('startKm')!==''&&val('endKm')!==''&&number(val('startKm'))>0&&number(val('endKm'))>0&&!c.valid){setMessage('เลขไมล์จบงานต้องไม่น้อยกว่าเลขไมล์เริ่มงาน',true);return}for(const id of numeric){if(val(id)!==''&&number(val(id))<0){setMessage('ตัวเลขไม่สามารถติดลบได้',true);return}}if(tollDetailMode&&tollDetails.some(item=>item.amount!==''&&(!Number.isFinite(Number(item.amount))||Number(item.amount)<0))){setMessage('ค่าทางด่วนและอื่น ๆ ต้องเป็นจำนวนเงินไม่ติดลบ',true);return}if(clamp(val('percent'))>100){setMessage('เปอร์เซ็นต์หักต้องไม่เกิน 100',true);return}const x=editingIndex!==null?{...entries[editingIndex]}:{};for(const id of ids)x[id]=val(id);x.toll=editingIndex!==null?clamp(entries[editingIndex].toll):0;x.other=editingIndex!==null?clamp(entries[editingIndex].other):0;x.tripId=editingIndex!==null?entries[editingIndex].tripId:newTripId();const prior=editingIndex!==null?normalized(entries[editingIndex]):null;const unchangedLegacy=prior&&prior.tollItems.length&&Math.abs(clamp(val('toll'))-tollCost(prior))<0.001;x.tollItems=tollDetailMode?tollDetails.map(item=>({name:item.name.trim(),amount:clamp(item.amount)})).filter(item=>item.amount>0||item.name):(unchangedLegacy?prior.tollItems:[]);const wasEditing=editingIndex!==null;const entriesBeforeSave=entries.slice();if(wasEditing){entries[editingIndex]=normalized(x)}else{entries.push(normalized(x))}const saved=persist();if(!saved)entries=entriesBeforeSave;$('month').value=x.date.slice(0,7);if(saved){editingIndex=null;editingUI();resetInputs(x.date);tripSaveState('saved')}renderMonth();if(saved)setMessage(wasEditing?'แก้ไขรายการเดิมเรียบร้อยแล้ว ยอดรวมท้ายตารางและสรุปรายเดือนคำนวณใหม่แล้ว':'บันทึกเพิ่มแถวแล้ว รวม '+entries.length+' เที่ยว ตรวจดูในตารางด้านล่างได้เลย')});
+function download(filename,data,type){const a=document.createElement('a'),url=URL.createObjectURL(new Blob([data],{type}));a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000)}
+$('backup').addEventListener('click',()=>download('TLR_v1_21_backup_'+today()+'.json',JSON.stringify({app:'TLR',version:"1.21",exportedAt:new Date().toISOString(),entries,datedTolls:ledgerEntries,fuelEntries,vehicleRates,fallbackPrice},null,2),'application/json'));
+$('csv').addEventListener('click',()=>{const h=['No.','วันที่','ประเภทงาน (รูปแบบรถ)','ผู้ว่าจ้าง','สถานที่รับ','สถานที่ส่ง','เลขไมล์ต้นทาง','เลขไมล์ปลายทาง','ระยะทางรวม (km)','ค่าทางด่วนและอื่น ๆ (บาท)','รายละเอียดค่าทางด่วนและอื่น ๆ','ทางด่วนย้อนหลังตามวันที่ (บาท)','น้ำมันประมาณการ (ลิตร)','ราคาอ้างอิง/ลิตร','ค่าน้ำมันประมาณการ (บาท)','ค่าขนส่ง (บาท)','เปอร์เซ็นต์หัก','จำนวนเงินหัก','ค่าขนส่งสุทธิ','เงินคงเหลือหลังหักค่าใช้จ่าย','หมายเหตุ'];const data=entries.map((raw,i)=>{const x=normalized(raw),m=metrics(x);return [monthlyTripNumber(i),x.date,x.vehicle,x.client,x.pickup,x.dropoff,x.startKm,x.endKm,m.distance,expenseForTrip(x),x.tollItems.map(t=>(t.name||'รายการ')+': '+f(t.amount)).join(' | '),entries.findIndex(v=>v.date===x.date)===i?datedToll(x.date):0,m.liters,estimatedFuel(x).src.price,m.oil,x.fare,x.percent,m.ded,m.netFare,m.balance,x.note]});for(const date of [...new Set(ledgerEntries.map(x=>x.date))].sort()){data.push(['—',date,'สรุปค่าทางด่วนรายวัน','','','','','','',datedToll(date),'รวม '+ledgerEntries.filter(x=>x.date===date).length+' ใบ','', '', '', '', '', '', '', '',-datedToll(date),''])}const escape=v=>'"'+String(v??'').replace(/"/g,'""')+'"';download('TLR_v1_21_trips_'+today()+'.csv','\ufeff'+[h,...data].map(r=>r.map(escape).join(',')).join('\r\n'),'text/csv;charset=utf-8')});
+$('importButton').addEventListener('click',()=>$('importFile').click());$('importFile').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;try{const input=JSON.parse(await file.text());const items=Array.isArray(input)?input:input?.entries;if(!Array.isArray(items)||!items.every(x=>x&&typeof x==='object'&&typeof x.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)))throw Error('format');if(!confirm('นำเข้า '+items.length+' เที่ยว และแทนที่ข้อมูลปัจจุบันหรือไม่? แนะนำสำรอง JSON ปัจจุบันก่อน'))return;const importedFuel=Array.isArray(input?.fuelEntries)?input.fuelEntries.filter(x=>x&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&Number(x.amount)>0&&Number(x.price)>0).map((x,i)=>({id:String(x.id||'import-'+i),date:x.date,amount:Number(x.amount),price:Number(x.price)})):null;if(importedFuel){fuelEntries=importedFuel;persistFuel();try{proStorage.setItem(migrationKey,'done')}catch(e){}}if(input?.vehicleRates&&typeof input.vehicleRates==='object'){for(const k of Object.keys(defaultRates))if(Number(input.vehicleRates[k])>0)vehicleRates[k]=Number(input.vehicleRates[k]);proStorage.setItem(fuelRatesKey,JSON.stringify(vehicleRates))}if(Number(input?.fallbackPrice)>0){fallbackPrice=Number(input.fallbackPrice);proStorage.setItem(fallbackPriceKey,String(fallbackPrice))}const importedTolls=Array.isArray(input?.datedTolls)?input.datedTolls.filter(x=>x&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&Number(x.amount)>=0).map(x=>({date:x.date,name:String(x.name||''),amount:clamp(x.amount),tripId:String(x.tripId||'')})):[];if(Array.isArray(input?.datedTolls)){ledgerEntries=importedTolls;persistLedger()}entries=items.map(normalized);entries.forEach(x=>{if(!x.tripId)x.tripId=newTripId()});editingIndex=null;editingUI();resetInputs();persist();renderLedgerHistory();renderMonth();setMessage('นำเข้าข้อมูล '+entries.length+' เที่ยวเรียบร้อยแล้ว')}catch(e){setMessage('นำเข้าไม่ได้: ไฟล์ JSON ไม่ถูกต้องหรือไม่ตรงกับข้อมูลที่รองรับ',true)}finally{e.target.value=''}});
+
+function makeMonthlyPrintReport(){
+ const month=val('month');
+ const monthly=entries.map((raw,index)=>({x:normalized(raw),index})).filter(item=>item.x.date.slice(0,7)===month).sort((a,b)=>a.x.date.localeCompare(b.x.date)||a.index-b.index);
+ const [year,mm]=month.split('-').map(Number);
+ const monthLabel=new Intl.DateTimeFormat('th-TH',{month:'long',year:'numeric'}).format(new Date(year,mm-1,1));
+ $('printPeriod').textContent='ประจำเดือน '+monthLabel+' · '+monthly.length+' เที่ยว';
+ $('printGenerated').textContent=new Date().toLocaleString('th-TH');
+ const body=$('printRows');body.replaceChildren();
+ const total={distance:0,liters:0,oil:0,fare:0,ded:0,toll:0,other:0,balance:0};
+ if(monthly.length===0&&!ledgerEntries.some(x=>x.date.slice(0,7)===month)){const tr=document.createElement('tr'),cell=createCell(tr,'ไม่มีรายการเที่ยววิ่งในเดือนที่เลือก');cell.colSpan=14;body.append(tr)}
+ monthly.forEach(({x},i)=>{
+   const m=metrics(x);const tr=document.createElement('tr');
+   const vals=[i+1,x.date.split('-').reverse().join('/'),x.vehicle,x.client,x.pickup,x.dropoff,short(m.distance),short(m.liters),f(m.oil),f(x.fare),short(x.percent)+'% / '+f(m.ded),f(expenseForTrip(x)),f(m.balance-(expenseForTrip(x)-tollCost(x))),x.note];
+   vals.forEach((v,j)=>{const cell=createCell(tr,v);if([0,6,7,8,9,11,12].includes(j))cell.className='num'});
+   body.append(tr);
+   total.liters+=m.liters;total.oil+=m.oil;total.fare+=x.fare;total.ded+=m.ded;total.toll+=x.toll;total.other+=x.other;total.balance+=m.balance;
+ });
+ // Print exactly one dated toll-summary row for each day, after its last trip.
+ for(const date of [...new Set(ledgerEntries.filter(x=>x.date.slice(0,7)===month).map(x=>x.date))].sort()){
+   const tr=document.createElement('tr');tr.className='ledger-day-row';
+   const cost=datedToll(date);
+   const assigned=monthly.some(o=>o.x.date===date);
+   ['—',date.split('-').reverse().join('/'),'สรุปค่าทางด่วนรายวัน','—','—','—','—','—','—','—','—',assigned?'—':f(cost),assigned?'—':f(-cost),'รวม '+ledgerEntries.filter(x=>x.date===date).length+' ใบ · '+money(cost)+(assigned?' (รวมในเที่ยววิ่งแล้ว)':'')].forEach(v=>createCell(tr,v));
+   const sameDate=monthly.filter(o=>o.x.date===date).length;
+   if(sameDate){const tripRows=[...body.children].filter(r=>r.children[1]?.textContent===date.split('-').reverse().join('/')&&!r.classList.contains('ledger-day-row'));
+     tripRows[tripRows.length-1].after(tr);
+   }else{
+     const next=[...body.children].find(r=>{const t=r.children[1]?.textContent||'';return /^\d{2}\/\d{2}\/\d{4}$/.test(t)&&t.split('/').reverse().join('-')>date});
+     if(next)body.insertBefore(tr,next);else body.append(tr);
+   }
+ }
+  total.toll+=ledgerMonth(month);total.balance-=ledgerMonth(month);
+  const odo=monthlyOdometer(monthly.map(o=>o.x));
+  const tiles=[['เที่ยววิ่ง',monthly.length+' เที่ยว'],['ระยะทางรวมทั้งเดือน',odo.label],['น้ำมันประมาณการ',short(total.liters)+' ลิตร'],['เฉลี่ยจากน้ำมันประมาณการ',odo.valid&&odo.distance>0&&total.liters>0?f(odo.distance/total.liters)+' กม./ลิตร':'— กม./ลิตร'],['ค่าน้ำมันประมาณการ',money(total.oil)],['ค่าขนส่งรวม',money(total.fare)],['หักเปอร์เซ็นต์รวม',money(total.ded)],['ค่าขนส่งหลังหักเปอร์เซ็นต์',money(total.fare-total.ded)],['ค่าทางด่วนและอื่น ๆ รวม',money(total.toll+total.other)],['ค่าใช้จ่ายรวม (ประมาณ)',money(total.oil+total.toll+total.other)],['เงินคงเหลือ (ประมาณ)',money(total.balance)]];
+ const realFuel=monthFuel(month),realOil=realFuel.reduce((a,x)=>a+x.amount,0),realLiters=realFuel.reduce((a,x)=>a+x.amount/x.price,0);tiles.push(['เติมจริงรวม',money(realOil)+' / '+short(realLiters)+' ลิตร'],['สัดส่วนค่าน้ำมันต่อรายได้สุทธิ',total.fare-total.ded>0?f(realOil/(total.fare-total.ded)*100)+'%':'—']);const summary=$('printSummary');summary.replaceChildren();
+ tiles.forEach(([label,value],i)=>{const d=document.createElement('div');d.className='print-sumitem'+(i===tiles.length-1?' final':'');const s=document.createElement('span');s.textContent=label;const strong=document.createElement('strong');strong.textContent=value;d.append(s,strong);summary.append(d)});
+}
+// Offline PDF: render the same monthly report rows to paginated A4 canvases.
+// Native canvas shapes Thai text, so no external font or library is required.
+let pdfPages=[],pdfBlob=null,pdfName='';
+const pdfFont='system-ui, -apple-system, "Noto Sans Thai", sans-serif';
+function buildPdfPages(){
+ const W=1122,H=794,M=30,R=W-M,B=H-38,scale=2;
+ const widths=[32,77,80,89,90,90,58,64,79,77,84,82,77,103];
+ // normalize to exact printable width
+ const sum=widths.reduce((a,b)=>a+b,0);for(let i=0;i<widths.length;i++)widths[i]*=(W-2*M)/sum;
+ const heads=[...$('printTrips').tHead.rows[0].cells].map(c=>Array.from(c.childNodes,n=>n.nodeName==='BR'?'\n':n.textContent).join(''));
+ const body=[...$('printRows').rows];const result=[];let cv,ctx,y;
+ const font=(size=11,bold=false)=>{ctx.font=(bold?'700 ':'400 ')+size+'px '+pdfFont;ctx.textBaseline='top'};
+ const txt=(text,x,top,size=11,bold=false,color='#182a41')=>{font(size,bold);ctx.fillStyle=color;ctx.fillText(String(text),x,top)};
+ const segmenter=typeof Intl.Segmenter==='function'?new Intl.Segmenter('th',{granularity:'grapheme'}):null;
+ const split=(value,w,size=11,bold=false)=>{font(size,bold);const out=[];for(const paragraph of String(value??'').split(/\r?\n/)){let line='';const pieces=segmenter?Array.from(segmenter.segment(paragraph),a=>a.segment):Array.from(paragraph);for(const piece of pieces){if(line&&ctx.measureText(line+piece).width>w){out.push(line.trimEnd());line=piece.trimStart()}else line+=piece}out.push(line)}return out.length?out:['']};
+ function page(){cv=document.createElement('canvas');cv.width=W*scale;cv.height=H*scale;ctx=cv.getContext('2d');ctx.scale(scale,scale);ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);ctx.fillStyle='#193e6d';ctx.fillRect(M,25,56,35);txt('TLR',M+9,31,20,true,'#fff');txt('รายงานบันทึกเที่ยววิ่งรถบรรทุก',M+68,24,19,true);txt($('printPeriod').textContent,M+68,49,13,true);txt('จัดทำ ณ '+$('printGenerated').textContent,M,72,10);ctx.fillStyle='#193e6d';ctx.fillRect(M,90,W-2*M,2);y=101;result.push(cv)}
+ function row(lines,height,fill,bold=false,sz=11){let x=M;for(let i=0;i<widths.length;i++){const w=widths[i];ctx.fillStyle=fill;ctx.fillRect(x,y,w,height);ctx.strokeStyle='#a6b3c1';ctx.lineWidth=.6;ctx.strokeRect(x,y,w,height);(lines[i]||[]).forEach((t,j)=>{font(sz,bold);const actual=Math.min(sz,sz*(w-8)/Math.max(1,ctx.measureText(t).width));txt(t,x+4,y+5+j*15,actual,bold)});x+=w}y+=height}
+ function header(){const lines=heads.map((t,i)=>split(t,widths[i]-8,10,true));row(lines,Math.max(...lines.map(l=>l.length))*15+10,'#dfe9f5',true,10)}
+ page();header();
+ body.forEach((tr,index)=>{if(tr.cells.length===1){txt(tr.cells[0].textContent,M+4,y+8,12);y+=33;return}const lines=[...tr.cells].map((c,i)=>{const t=c.textContent;if(i===10&&t.includes(' / '))return t.split(' / ').map((v,j)=>j===0?v+' /':v);if([0,6,7,8,9,11,12].includes(i))return [t];return split(t,widths[i]-8)});let start=0,total=Math.max(...lines.map(l=>l.length));while(start<total){let fit=Math.floor((B-y-10)/15);if(fit<1){page();header();fit=Math.floor((B-y-10)/15)}const count=Math.min(total-start,fit);row(lines.map(l=>l.slice(start,start+count)),count*15+10,tr.classList.contains('ledger-day-row')?'#e6f2f9':index%2?'#f5f8fc':'#fff');start+=count;if(start<total){page();header()}}});
+ const tiles=[...$('printSummary').children].map(d=>[d.querySelector('span').textContent,d.querySelector('strong').textContent]);
+ const tileW=(W-2*M-18)/4,tileH=52,summaryHeight=32+Math.ceil(tiles.length/4)*(tileH+6)+65;
+ if(y+summaryHeight>B)page();y+=14;txt('สรุปยอดประจำเดือน',M,y,15,true);y+=24;
+ tiles.forEach(([label,value],i)=>{let x=M+(i%4)*(tileW+6),top=y+Math.floor(i/4)*(tileH+6);ctx.fillStyle='#f0f5fb';ctx.fillRect(x,top,tileW,tileH);ctx.strokeStyle='#bdcbdc';ctx.strokeRect(x,top,tileW,tileH);const labelLines=split(label,tileW-12,10);labelLines.forEach((l,j)=>txt(l,x+6,top+5+j*12,10));const valueLines=split(value,tileW-12,12,true);valueLines.forEach((l,j)=>txt(l,x+6,top+8+labelLines.length*12+j*14,12,true))});
+ y+=Math.ceil(tiles.length/4)*(tileH+6)+5;split(document.querySelector('#printReport .print-disclaimer').textContent,W-2*M,10).forEach((l,j)=>txt(l,M,y+j*13,10,false,'#536273'));
+ result.forEach((c,i)=>{ctx=c.getContext('2d');txt('TLR V1.21',M,H-24,10,false,'#536273');txt('หน้า '+(i+1)+' / '+result.length,R-95,H-24,10,false,'#536273')});return result;
+}
+function encodePdf(pages){
+ const chunks=[],offsets=[0];let pos=0;const enc=new TextEncoder();
+ const add=v=>{const b=typeof v==='string'?enc.encode(v):v;chunks.push(b);pos+=b.length};
+ const obj=(id,...parts)=>{offsets[id]=pos;add(id+' 0 obj\n');parts.forEach(add);add('\nendobj\n')};
+ add('%PDF-1.4\n');add(new Uint8Array([37,226,227,207,211,10]));
+ obj(1,'<< /Type /Catalog /Pages 2 0 R >>');obj(2,'<< /Type /Pages /Count '+pages.length+' /Kids ['+pages.map((_,i)=>(3+3*i)+' 0 R').join(' ')+'] >>');
+ pages.forEach((c,i)=>{const p=3+3*i,img=p+1,stream=p+2;const raw=atob(c.toDataURL('image/jpeg',.92).split(',')[1]);const bytes=Uint8Array.from(raw,ch=>ch.charCodeAt(0));obj(p,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 841.89 595.28] /Resources << /XObject << /Im0 '+img+' 0 R >> >> /Contents '+stream+' 0 R >>');obj(img,'<< /Type /XObject /Subtype /Image /Width '+c.width+' /Height '+c.height+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+bytes.length+' >>\nstream\n',bytes,'\nendstream');const code='q\n841.89 0 0 595.28 0 0 cm\n/Im0 Do\nQ\n';obj(stream,'<< /Length '+enc.encode(code).length+' >>\nstream\n'+code+'endstream')});
+ const start=pos;add('xref\n0 '+offsets.length+'\n0000000000 65535 f \n');for(let i=1;i<offsets.length;i++)add(String(offsets[i]).padStart(10,'0')+' 00000 n \n');add('trailer\n<< /Size '+offsets.length+' /Root 1 0 R >>\nstartxref\n'+start+'\n%%EOF\n');return new Blob(chunks,{type:'application/pdf'});
+}
+function preparePdf(){if(!val('month'))throw Error('กรุณาเลือกเดือนก่อน');makeMonthlyPrintReport();pdfPages=buildPdfPages();pdfBlob=encodePdf(pdfPages);pdfName='TLR_'+val('month')+'_A4.pdf';$('pdfPages').replaceChildren(...pdfPages);$('pdfStatus').textContent='รายงาน '+pdfPages.length+' หน้า · A4 แนวนอน';$('pdfShare').hidden=!(typeof File==='function'&&navigator.canShare&&navigator.canShare({files:[new File([pdfBlob],pdfName,{type:'application/pdf'})]}));}
+function showPdf(){try{preparePdf();$('pdfPreview').hidden=false;document.body.style.overflow='hidden';$('pdfPreview').scrollTop=0}catch(e){alert('เปิดรายงานไม่ได้: '+e.message)}}
+function savePdf(){try{if(!pdfBlob)preparePdf();const url=URL.createObjectURL(pdfBlob),a=document.createElement('a');a.href=url;a.download=pdfName;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);$('pdfStatus').textContent='ส่งไฟล์ PDF ให้เบราว์เซอร์แล้ว · ตรวจสอบรายการดาวน์โหลดหรือแอปไฟล์'}catch(e){alert('สร้าง PDF ไม่สำเร็จ: '+e.message)}}
+$('printMonth').addEventListener('click',showPdf);
+$('saveMonthPdf').addEventListener('click',()=>{showPdf();if(!$('pdfPreview').hidden)savePdf()});
+$('pdfSave').addEventListener('click',savePdf);
+$('pdfShare').addEventListener('click',async()=>{try{await navigator.share({files:[new File([pdfBlob],pdfName,{type:'application/pdf'})]})}catch(e){if(e.name!=='AbortError')$('pdfStatus').textContent='แชร์ไม่ได้ กรุณาใช้ปุ่มบันทึก PDF'}});
+$('pdfClose').addEventListener('click',()=>{$('pdfPreview').hidden=true;document.body.style.overflow='';$('pdfPages').replaceChildren();pdfPages=[];pdfBlob=null});
+$('pdfNativePrint').addEventListener('click',()=>{document.body.classList.remove('day-print-mode');try{window.print()}catch(e){$('pdfStatus').textContent='เบราว์เซอร์ไม่รองรับการพิมพ์ กรุณาเลือกบันทึก PDF แล้วเปิดไฟล์เพื่อพิมพ์'}});
+
+window.addEventListener('beforeprint',()=>{if(!document.body.classList.contains('day-print-mode')&&val('month'))makeMonthlyPrintReport()});
+// Highlight edits without interfering with existing input handlers.
+const tripFormIds=['date','vehicle','client','pickup','dropoff','startKm','runKm','fare','percent','note'];
+for(const id of tripFormIds){$(id).addEventListener('input',()=>tripSaveState('pending'));$(id).addEventListener('change',()=>tripSaveState('pending'));}
+$('demo').addEventListener('click',()=>tripSaveState('pending'));
+$('clear').addEventListener('click',()=>tripSaveState(editingIndex===null?'default':'pending'));
+$('cancelEdit').addEventListener('click',()=>tripSaveState('default'));
+for(const id of ['fuelDate','fuelAmount','fuelPrice']){
+  $(id).addEventListener('input',()=>saveButtonState('fuelSave','pending'));
+  $(id).addEventListener('change',()=>saveButtonState('fuelSave','pending'));
+}
+for(const id of [...Object.values(rateIds),'fallbackFuel']){
+  $(id).addEventListener('input',()=>saveButtonState('rateSave','pending'));
+  $(id).addEventListener('change',()=>saveButtonState('rateSave','pending'));
+}
+// Date selection alone is a pending edit in the toll form.
+$('ledgerDate').addEventListener('change',()=>saveButtonState('ledgerSave','pending','บันทึกค่าทางด่วน'));
+for(const id of ['save','fuelSave','rateSave','ledgerSave'])saveButtonState(id,'default');
+editingUI();renderMonth();autofillStartOdometer();calc();
+const nav=$('quickNav'), navButtons=[...nav.querySelectorAll('button[data-target]')];
+function navHeight(){document.documentElement.style.setProperty('--quick-nav-height',nav.offsetHeight+'px')}
+navHeight();window.addEventListener('resize',navHeight);if('ResizeObserver' in window)new ResizeObserver(navHeight).observe(nav);
+function selectNav(button){navButtons.forEach(b=>{if(b===button)b.setAttribute('aria-current','location');else b.removeAttribute('aria-current')})}
+navButtons.forEach(b=>b.addEventListener('click',()=>{selectNav(b);navHeight();const behavior=window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth';if(b.dataset.target==='tripPanel'){window.scrollTo({top:0,behavior});return}$(b.dataset.target).scrollIntoView({block:'start',behavior})}));
+let navFrame=0;window.addEventListener('scroll',()=>{if(navFrame)return;navFrame=requestAnimationFrame(()=>{navFrame=0;const threshold=nav.getBoundingClientRect().bottom+18;let active=navButtons[0];for(const b of navButtons)if($(b.dataset.target).getBoundingClientRect().top<=threshold)active=b;selectNav(active)})},{passive:true});
+
+window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==parent)return;let m=e.data||{};if(m.type==='qtr-backup-request'){parent.postMessage({type:'qtr-backup-response',mode:'QLR',request:m.request,data:{app:'TLR',version:'1.24',entries,datedTolls:ledgerEntries,fuelEntries,vehicleRates,fallbackPrice}},location.origin);return}if(m.type!=='qtr-prefill')return;let d=m.data||{};if(!/^\d{4}-\d{2}-\d{2}$/.test(d.date)||!['6 ล้อ','6 ล้อพ่วง','10 ล้อ','10 ล้อพ่วง'].includes(d.vehicle))return;
+const plain=s=>String(s||'').replace(/\s*\([^)]*\)\s*/g,' ').trim();
+if(editingIndex!==null){setMessage('กำลังแก้ไขเที่ยวเดิม กรุณาบันทึกหรือยกเลิกก่อน แล้วกดส่งจาก PTT/WMT อีกครั้ง',true);return}
+for(const [k,v] of Object.entries({date:d.date,vehicle:d.vehicle,client:d.client,pickup:plain(d.pickup),dropoff:plain(d.dropoff)}))$(k).value=v;
+autofillStartOdometer();calc();tripSaveState('pending');setMessage('รับข้อมูลจาก '+m.mode+' แล้ว · ตรวจเลขไมล์ ค่าขนส่ง และค่าใช้จ่ายก่อนกดบันทึกเพิ่มแถว');$('tripPanel').scrollIntoView({block:'start',behavior:'smooth'});parent.postMessage({type:'qtr-prefill-ack',request:m.request},location.origin)
+});
+
+})();
+</script><script>if(false && 'serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(console.warn));</script></body></html>
